@@ -5,78 +5,69 @@
   var LANGS = ['ko', 'en', 'zh', 'ja'];
   var COPY = {
     ko: {
-      jump: '🧭 시에나·피사 현장 가이드 보기',
-      title: '시에나 · 피사 현장 가이드',
-      intro: '첨부된 두 원문을 내용 그대로 보존하고 한국어·영어·중국어·일본어로 제공합니다. 원문 사진 표에서 확인되는 파일은 해당 장소에 두고, 연결 근거가 없는 사진은 추정 배치하지 않았습니다.',
-      siena: '🐎 시에나', pisa: '🗼 피사',
+      jump: '🧭 토스카나·시에나·피사 가이드 보기',
+      title: '토스카나 · 시에나 · 피사 현장 가이드',
+      intro: '첨부된 두 원문은 내용 그대로 보존하고 한국어·영어·중국어·일본어로 제공합니다. 원문 표에서 확인된 시에나 사진 2장은 해당 장소와 연결하고, 나머지 8장은 토스카나에서 찍은 사진으로 확인되어 세부 장소를 특정하지 않는 토스카나 사진 섹션에 모았습니다.',
+      siena: '🐎 시에나', pisa: '🗼 피사', tuscanyPhotos: '🌿 토스카나 사진',
       sienaMatchedTitle: '원문 사진 표와 연결된 시에나 사진',
       sienaMatchedIntro: '시에나 원문 표의 Palazzo Pubblico·Torre del Mangia 행에 적힌 1000345410 · 411과 첨부된 1000345410.jpg · 1000345411.jpg를 연결했습니다.',
       palazzoCaption: '푸블리코 궁전과 만자 탑',
-      unmatchedTitle: '장소 매칭 미지정 사진',
-      unmatchedSiena: '아래 다섯 파일은 제공된 시에나 원문 사진 표에 파일명 또는 개별 장소 설명이 없어 특정 건물에 임의로 연결하지 않았습니다.',
-      pisaPhotosTitle: '피사 원문과 함께 첨부된 사진',
-      unmatchedPisa: '아래 파일명은 피사 원문에 개별 장소와 연결되어 있지 않아, 사탑·대성당 등 특정 설명에 임의로 붙이지 않았습니다.',
-      unassignedCaption: '장소 확인 전 첨부 사진',
+      tuscanyPhotosTitle: '토스카나에서 찍은 사진',
+      tuscanyPhotosIntro: '아래 8장은 토스카나에서 찍은 사진입니다. 시에나 원문에서 특정된 2장을 제외한 사진이며, 정확한 도시나 명소는 확인되지 않아 개별 장소와 연결하지 않았습니다.',
+      tuscanyCaption: '토스카나에서 촬영 · 세부 장소 미확인',
       fileLabel: '첨부 파일',
-      sectionLabel: '시에나·피사 현장 안내',
+      sectionLabel: '토스카나·시에나·피사 현장 안내',
       languageNote: '표시 언어는 플래너의 언어 선택을 따릅니다.'
     },
     en: {
-      jump: '🧭 Open the Siena & Pisa field guide',
-      title: 'Siena · Pisa field guide',
-      intro: 'The two supplied source documents are preserved and shown in Korean, English, Chinese, and Japanese. Photos named in the source table are placed with that location; photos without a matching reference are not assigned by guesswork.',
-      siena: '🐎 Siena', pisa: '🗼 Pisa',
+      jump: '🧭 Open the Tuscany · Siena · Pisa guide',
+      title: 'Tuscany · Siena · Pisa field guide',
+      intro: 'The two supplied source documents are preserved as provided and shown in Korean, English, Chinese, and Japanese. The two Siena photos identified in the source table are paired with that location. The other eight photos are confirmed to have been taken in Tuscany, so they are grouped in a general Tuscany gallery without assigning a specific city or landmark.',
+      siena: '🐎 Siena', pisa: '🗼 Pisa', tuscanyPhotos: '🌿 Tuscany photos',
       sienaMatchedTitle: 'Siena photos matched to the source table',
       sienaMatchedIntro: 'The Siena source table lists 1000345410 · 411 for the Palazzo Pubblico and Torre del Mangia row; the matching attachments are 1000345410.jpg and 1000345411.jpg.',
       palazzoCaption: 'Palazzo Pubblico and Torre del Mangia',
-      unmatchedTitle: 'Photos not matched to a specific place',
-      unmatchedSiena: 'These five filenames do not appear with an individual place in the supplied Siena photo table, so they have not been assigned to a particular building.',
-      pisaPhotosTitle: 'Photos supplied with the Pisa source',
-      unmatchedPisa: 'The Pisa source does not link these filenames to individual places, so they have not been attached to a specific Tower or Cathedral description.',
-      unassignedCaption: 'Supplied photo · place not confirmed',
+      tuscanyPhotosTitle: 'Photos taken in Tuscany',
+      tuscanyPhotosIntro: 'These eight photos were taken in Tuscany. They are the photos other than the two identified in the Siena source; because the exact city or landmark is not confirmed, they are not linked to individual places.',
+      tuscanyCaption: 'Taken in Tuscany · exact place not confirmed',
       fileLabel: 'Attachment',
-      sectionLabel: 'Siena and Pisa field notes',
+      sectionLabel: 'Tuscany, Siena, and Pisa field notes',
       languageNote: 'The guide follows the planner’s language selection.'
     },
     zh: {
-      jump: '🧭 查看锡耶纳与比萨现场指南',
-      title: '锡耶纳 · 比萨现场指南',
-      intro: '两份原始文档的内容均予以保留，并提供韩语、英语、中文和日语版本。原文照片表中可对应的照片放在相应地点旁；没有对应依据的照片不会凭猜测分配。',
-      siena: '🐎 锡耶纳', pisa: '🗼 比萨',
+      jump: '🧭 查看托斯卡纳·锡耶纳·比萨指南',
+      title: '托斯卡纳 · 锡耶纳 · 比萨现场指南',
+      intro: '两份原始文档的内容均按原样保留，并提供韩语、英语、中文和日语版本。原文照片表中确认的2张锡耶纳照片放在对应地点旁；另外8张已确认是在托斯卡纳拍摄，因此集中放在托斯卡纳通用照片区，不推测具体城市或景点。',
+      siena: '🐎 锡耶纳', pisa: '🗼 比萨', tuscanyPhotos: '🌿 托斯卡纳照片',
       sienaMatchedTitle: '与锡耶纳原文照片表对应的照片',
       sienaMatchedIntro: '锡耶纳原文照片表在公共宫与曼吉亚塔一行列出 1000345410 · 411；本次附件中对应的是 1000345410.jpg 和 1000345411.jpg。',
       palazzoCaption: '公共宫与曼吉亚塔',
-      unmatchedTitle: '尚未匹配地点的照片',
-      unmatchedSiena: '以下五个文件名没有出现在锡耶纳原文照片表的具体地点条目中，因此没有擅自分配给某一栋建筑。',
-      pisaPhotosTitle: '随比萨原文一并提供的照片',
-      unmatchedPisa: '比萨原文没有将这些文件名对应到具体地点，因此没有擅自附在斜塔或大教堂的特定说明旁。',
-      unassignedCaption: '已提供照片 · 地点待确认',
+      tuscanyPhotosTitle: '在托斯卡纳拍摄的照片',
+      tuscanyPhotosIntro: '以下8张照片是在托斯卡纳拍摄的。它们是锡耶纳原文中已确定的2张照片以外的照片；由于具体城市或景点尚未确认，因此未与某个具体地点关联。',
+      tuscanyCaption: '托斯卡纳拍摄 · 具体地点未确认',
       fileLabel: '附件',
-      sectionLabel: '锡耶纳与比萨现场指南',
+      sectionLabel: '托斯卡纳、锡耶纳与比萨现场指南',
       languageNote: '指南显示语言与规划器的语言选择一致。'
     },
     ja: {
-      jump: '🧭 シエナ・ピサ現地ガイドを見る',
-      title: 'シエナ · ピサ現地ガイド',
-      intro: '添付された2つの原文をそのまま保ち、韓国語・英語・中国語・日本語で表示します。原文の写真表で対応を確認できる写真は該当場所に置き、根拠のない写真は推測で割り当てていません。',
-      siena: '🐎 シエナ', pisa: '🗼 ピサ',
+      jump: '🧭 トスカーナ・シエナ・ピサガイドを見る',
+      title: 'トスカーナ · シエナ · ピサ現地ガイド',
+      intro: '添付された2つの原文はそのまま保ち、韓国語・英語・中国語・日本語で表示します。原文の写真表で特定できたシエナの写真2枚は該当場所に配置し、残りの8枚はトスカーナで撮影された写真として確認されたため、具体的な都市や名所を推測せず、トスカーナの共通写真セクションにまとめました。',
+      siena: '🐎 シエナ', pisa: '🗼 ピサ', tuscanyPhotos: '🌿 トスカーナの写真',
       sienaMatchedTitle: 'シエナ原文の写真表に対応する写真',
       sienaMatchedIntro: 'シエナ原文の写真表では、プッブリコ宮殿・マンジャの塔の行に 1000345410 · 411 とあります。今回の添付では 1000345410.jpg と 1000345411.jpg が該当します。',
       palazzoCaption: 'プッブリコ宮殿とマンジャの塔',
-      unmatchedTitle: '場所を特定していない写真',
-      unmatchedSiena: '次の5つのファイル名は、提供されたシエナ原文の写真表に個別の場所とともに記載されていないため、特定の建物には割り当てていません。',
-      pisaPhotosTitle: 'ピサ原文と一緒に添付された写真',
-      unmatchedPisa: 'ピサ原文にはこれらのファイル名と個別の場所との対応がないため、斜塔や大聖堂の特定の説明には割り当てていません。',
-      unassignedCaption: '添付写真 · 場所未確認',
+      tuscanyPhotosTitle: 'トスカーナで撮影された写真',
+      tuscanyPhotosIntro: '以下の8枚はトスカーナで撮影された写真です。シエナの原文で特定された2枚以外の写真で、具体的な都市や名所は確認できていないため、個別の場所には割り当てていません。',
+      tuscanyCaption: 'トスカーナで撮影 · 詳細な場所は未確認',
       fileLabel: '添付ファイル',
-      sectionLabel: 'シエナ・ピサ現地案内',
+      sectionLabel: 'トスカーナ・シエナ・ピサ現地案内',
       languageNote: 'ガイドはプランナーの言語選択に合わせて表示されます。'
     }
   };
 
   var PHOTO_FILES = {
-    sienaUnassigned: ['1000345399', '1000345400', '1000345436', '1000345443', '1000345465'],
-    pisaUnassigned: ['1000345523', '1000345524', '1000345564']
+    tuscanyGeneral: ['1000345399', '1000345400', '1000345436', '1000345443', '1000345465', '1000345523', '1000345524', '1000345564']
   };
   var activeGuide = 'siena';
   var mounted = false;
@@ -145,18 +136,11 @@
       var table = article.querySelector('table');
       if (table && table.parentNode) table.parentNode.insertAdjacentElement('afterend', matched);
       else article.appendChild(matched);
-
-      var sienaUnknown = PHOTO_FILES.sienaUnassigned.map(function (id) {
-        return { id: id, caption: c.unassignedCaption, alt: c.unassignedCaption + ' ' + id };
+    } else if (doc === 'tuscany') {
+      var generalPhotos = PHOTO_FILES.tuscanyGeneral.map(function (id) {
+        return { id: id, caption: c.tuscanyCaption, alt: c.tuscanyCaption + ' ' + id };
       });
-      var unknownGroup = photoGroup(lang, c.unmatchedTitle, c.unmatchedSiena, sienaUnknown, 'tfg-extra-photo-group');
-      unknownGroup.classList.add('tfg-review-note-group');
-      article.appendChild(unknownGroup);
-    } else {
-      var pisaUnknown = PHOTO_FILES.pisaUnassigned.map(function (id) {
-        return { id: id, caption: c.unassignedCaption, alt: c.unassignedCaption + ' ' + id };
-      });
-      article.appendChild(photoGroup(lang, c.pisaPhotosTitle, c.unmatchedPisa, pisaUnknown, 'tfg-extra-photo-group'));
+      article.appendChild(photoGroup(lang, c.tuscanyPhotosTitle, c.tuscanyPhotosIntro, generalPhotos, 'tfg-extra-photo-group'));
     }
   }
 
@@ -188,7 +172,8 @@
     tabs.setAttribute('role', 'tablist');
     [
       { key: 'siena', label: c.siena },
-      { key: 'pisa', label: c.pisa }
+      { key: 'pisa', label: c.pisa },
+      { key: 'tuscany', label: c.tuscanyPhotos }
     ].forEach(function (tab) {
       var button = document.createElement('button');
       button.className = 'tfg-tab';
@@ -208,8 +193,8 @@
     article.className = 'tfg-article';
     article.setAttribute('role', 'tabpanel');
     var content = window.TUSCANY_FIELD_GUIDE_HTML && window.TUSCANY_FIELD_GUIDE_HTML[lang];
-    if (!content || !content[activeGuide]) content = window.TUSCANY_FIELD_GUIDE_HTML && window.TUSCANY_FIELD_GUIDE_HTML.ko;
-    article.innerHTML = content && content[activeGuide] ? content[activeGuide] : '<p>Guide content is unavailable.</p>';
+    if (!content || (activeGuide !== 'tuscany' && !content[activeGuide])) content = window.TUSCANY_FIELD_GUIDE_HTML && window.TUSCANY_FIELD_GUIDE_HTML.ko;
+    article.innerHTML = activeGuide === 'tuscany' ? '' : (content && content[activeGuide] ? content[activeGuide] : '<p>Guide content is unavailable.</p>');
     wrapTables(article);
     renderPhotos(article, lang, activeGuide);
     section.appendChild(article);
