@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261128_rome_itinerary_v1)
+// SlowTravel Mobile Offline Service Worker (v20261129_tuscany_field_guide_v1)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261128_rome_itinerary_v1';
+const CACHE_NAME = 'slowtravel-offline-v20261129_tuscany_field_guide_v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -29,6 +29,9 @@ const PRECACHE_ASSETS = [
   './css/europe-intercity-fares.css',
   './css/naples-practical-review.css',
   './css/florence-photo-review.css',
+  './css/tuscany-field-guide.css',
+  './js/tuscany-field-guide-data.js',
+  './js/tuscany-field-guide.js',
   './css/florence-nov27-plan.css',
   './css/florence-street-art-safety.css',
   './css/florence-guide-library.css',
@@ -63,6 +66,16 @@ const PRECACHE_ASSETS = [
   './img/florence-user-photos/odeon-source-photo2-1000344789.webp',
   './img/florence-user-photos/odeon-fountain-user-1000344792.webp',
   './img/florence-user-photos/odeon-unassigned-1000344787.webp',
+  './img/tuscany-field-guide/1000345399.webp',
+  './img/tuscany-field-guide/1000345400.webp',
+  './img/tuscany-field-guide/1000345410.webp',
+  './img/tuscany-field-guide/1000345411.webp',
+  './img/tuscany-field-guide/1000345436.webp',
+  './img/tuscany-field-guide/1000345443.webp',
+  './img/tuscany-field-guide/1000345465.webp',
+  './img/tuscany-field-guide/1000345523.webp',
+  './img/tuscany-field-guide/1000345524.webp',
+  './img/tuscany-field-guide/1000345564.webp',
   './js/florence-black-friday-original.js',
   './js/florence-black-friday-shopping.js',
   './js/europe-electricity-guide.js',
