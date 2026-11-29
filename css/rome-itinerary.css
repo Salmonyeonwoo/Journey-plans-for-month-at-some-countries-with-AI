@@ -138,6 +138,7 @@
 .rome-document-content th,
 .rome-document-content td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e6dd; }
 .rome-document-content thead th { color: #f7f6ed; background: #315a46; }
+.rome-document-content thead th strong { color: inherit; }
 .rome-document-content tbody tr:nth-child(even) { background: #f7f8f3; }
 .rome-document-content tbody tr:last-child td { border-bottom: 0; }
 .rome-document-content code { padding: 1px 4px; background: #f1f2ec; border-radius: 4px; font-size: .9em; }
@@ -160,8 +161,8 @@
   .rome-hero { padding: 23px 19px; border-radius: 17px; }
   .rome-intro { font-size: 14px; }
   .rome-source-note { font-size: 11px; }
-  .rome-document-tabs { gap: 7px; margin: 14px 0 9px; }
-  .rome-document-tab { min-height: 42px; padding: 9px 11px; font-size: 12px; }
+  .rome-document-tabs { flex-wrap: wrap; gap: 7px; margin: 14px 0 9px; overflow-x: visible; }
+  .rome-document-tab { max-width: 100%; min-height: 42px; padding: 9px 11px; font-size: 12px; }
   .rome-document-content { padding: 18px 15px 24px; border-radius: 14px; }
   .rome-document-content p,
   .rome-document-content li { font-size: 14px; line-height: 1.75; }

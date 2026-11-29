@@ -8,6 +8,7 @@ without a runtime dependency or network connection.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import markdown
@@ -19,8 +20,26 @@ LANGUAGES = ("ko", "en", "zh", "ja")
 DOCUMENTS = {
     "master": "master_schedule.md",
     "strike": "strike_guide.md",
+    "prices": "ticket_savings.md",
+    "metro": "metro_transit.md",
 }
 EXTENSIONS = ["tables", "fenced_code", "sane_lists", "toc"]
+
+
+def normalize_nested_lists(text: str) -> str:
+    """Render the source's nested bullets with Python-Markdown.
+
+    This is an in-memory formatting adjustment: source documents remain intact.
+    """
+    lines = text.splitlines()
+    result: list[str] = []
+    list_item = re.compile(r"^\s*(?:[*+-] |\d+\. )")
+    for line in lines:
+        line = re.sub(r"^ {2,3}(\* )", r"    \1", line)
+        if re.match(r"^(?:\* |\d+\. )", line) and result and result[-1] and not list_item.match(result[-1]):
+            result.append("")
+        result.append(line)
+    return "\n".join(result)
 
 
 def main() -> None:
@@ -34,6 +53,10 @@ def main() -> None:
             text = source.read_text(encoding="utf-8")
             if not text.strip():
                 raise SystemExit(f"Empty source: {source}")
+            if key in ("prices", "metro"):
+                text = normalize_nested_lists(text)
+            if key == "metro":
+                text = re.sub(r"\$(\d+)\\text\{ m\}\$", lambda match: f"{match.group(1)}\u00a0m", text)
             bundle[language][key] = markdown.markdown(text, extensions=EXTENSIONS)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

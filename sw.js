@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261129_rome_tuscany_v2)
+// SlowTravel Mobile Offline Service Worker (v20261129_rome_transit_v4)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261129_rome_tuscany_v2';
+const CACHE_NAME = 'slowtravel-offline-v20261129_rome_transit_v4';
 
 const PRECACHE_ASSETS = [
   './',
