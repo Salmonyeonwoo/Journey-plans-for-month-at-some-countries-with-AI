@@ -65,7 +65,7 @@ const page = fs.readFileSync(path.join(root, 'rome-itinerary.html'), 'utf8');
 const controller = fs.readFileSync(path.join(root, 'js', 'rome-itinerary-page.js'), 'utf8');
 assert.match(page, /data-document="prices"/);
 assert.match(page, /data-document="metro"/);
-assert.match(controller, /\['master', 'strike', 'prices', 'metro'\]/);
+assert.match(controller, /\['master', 'strike', 'prices', 'metro', 'ancient'\]/);
 assert.match(controller, /pricesTab:/);
 assert.match(controller, /metroTab:/);
 

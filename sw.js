@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261129_rome_transit_v4)
+// SlowTravel Mobile Offline Service Worker (v20261130_rome_ancient_v1)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261129_rome_transit_v4';
+const CACHE_NAME = 'slowtravel-offline-v20261130_rome_ancient_v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,8 +9,19 @@ const PRECACHE_ASSETS = [
   './rome-itinerary.html',
   './css/rome-itinerary.css',
   './js/rome-itinerary-content.js',
+  './js/rome-ancient-guide-content.js',
   './js/rome-itinerary-page.js',
   './js/rome-itinerary-ui.js',
+  './img/rome-ancient-user-photos/1000345968.webp',
+  './img/rome-ancient-user-photos/1000345970.webp',
+  './img/rome-ancient-user-photos/1000345972.webp',
+  './img/rome-ancient-user-photos/1000345978.webp',
+  './img/rome-ancient-user-photos/1000345993.webp',
+  './img/rome-ancient-user-photos/1000346019.webp',
+  './img/rome-ancient-user-photos/1000346030.webp',
+  './img/rome-ancient-user-photos/1000346038.webp',
+  './img/rome-ancient-user-photos/1000346047.webp',
+  './img/rome-ancient-user-photos/1000346055.webp',
   './manifest.json',
   './css/style.css',
   './css/activity-guide.css',
