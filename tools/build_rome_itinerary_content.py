@@ -22,6 +22,7 @@ DOCUMENTS = {
     "strike": "strike_guide.md",
     "prices": "ticket_savings.md",
     "metro": "metro_transit.md",
+    "vatican": "vatican_guide.md",
 }
 EXTENSIONS = ["tables", "fenced_code", "sane_lists", "toc"]
 
@@ -42,6 +43,20 @@ def normalize_nested_lists(text: str) -> str:
     return "\n".join(result)
 
 
+def normalize_inline_math(text: str) -> str:
+    """Render simple inline math as readable, equivalent plain text."""
+    def render(match: re.Match[str]) -> str:
+        value = match.group(1)
+        value = re.sub(r"(\d+(?:\.\d+)?)\^\s*\\circ\\text\{C\}", r"\1°C", value)
+        value = re.sub(r"\\text\{\s*([^}]*)\}", lambda part: f" {part.group(1).strip()}", value)
+        value = value.replace(r"\times", " × ").replace(r"\sim", "–").replace(r"\%", "%")
+        value = re.sub(r"\s*×\s*", " × ", value)
+        value = re.sub(r"\s*–\s*", "–", value)
+        return value.strip()
+
+    return re.sub(r"\$([^$\n]+)\$", render, text)
+
+
 def main() -> None:
     bundle: dict[str, dict[str, str]] = {}
     for language in LANGUAGES:
@@ -55,6 +70,8 @@ def main() -> None:
                 raise SystemExit(f"Empty source: {source}")
             if key in ("prices", "metro"):
                 text = normalize_nested_lists(text)
+            if key == "vatican":
+                text = normalize_inline_math(text)
             if key == "metro":
                 text = re.sub(r"\$(\d+)\\text\{ m\}\$", lambda match: f"{match.group(1)}\u00a0m", text)
             bundle[language][key] = markdown.markdown(text, extensions=EXTENSIONS)

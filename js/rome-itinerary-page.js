@@ -5,40 +5,44 @@
     ko: {
       title: '로마 일정 · 2026 입장료·교통 안내',
       intro: '11월 29일~12월 4일 마스터 일정, OZ562 귀국편 파업 가이드, 입장료·절약 팁과 지하철·교통 가이드를 확인할 수 있습니다.',
-      sourceNote: '기존 일정·교통 문서는 제공된 원문을 그대로 옮겼습니다. 새 고대 로마 가이드는 공식 자료를 바탕으로 별도 작성했습니다.',
+      sourceNote: '기존 일정·교통 문서는 제공된 원문을 그대로 옮겼습니다. 고대 로마 가이드는 공식 자료를 바탕으로, 바티칸 탭은 제공된 세 가이드와 사진을 모았습니다.',
       back: '플래너로 돌아가기', language: '표시 언어', eyebrow: 'ROME · 2026',
       masterTab: '5박 6일 마스터 일정', strikeTab: '12/4 파업 · OZ562 귀국 가이드',
       pricesTab: '2026 입장료 · 절약 팁', metroTab: '지하철 · 교통 가이드', ancientTab: '콜로세움 · 포로 · 팔라티노', tabsLabel: '문서 선택',
+      vaticanTab: '바티칸 · 방문 가이드와 사진',
       pageTitle: '로마 일정 · 2026 입장료·교통 안내 | Slow Travel',
       unavailable: '이 문서를 표시할 수 없습니다. 페이지를 새로고침해 주세요.'
     },
     en: {
       title: 'Rome Itinerary · 2026 Admission & Transit Guide',
       intro: 'Open the Nov 29–Dec 4 master schedule, strike-impact guide for the OZ562 return flight, ticket-price and savings guide, or metro and transit guide.',
-      sourceNote: 'The existing itinerary and transit documents retain the supplied source text. The new ancient Rome guide was written separately using official sources.',
+      sourceNote: 'The existing itinerary and transit documents retain the supplied text. The Ancient Rome guide uses official sources; the Vatican tab compiles the three supplied guides and photos.',
       back: 'Back to the planner', language: 'Display language', eyebrow: 'ROME · 2026',
       masterTab: '5-night, 6-day master schedule', strikeTab: 'Dec 4 strike · OZ562 return guide',
       pricesTab: '2026 ticket prices · savings tips', metroTab: 'Metro & transit guide', ancientTab: 'Colosseum · Forum · Palatine', tabsLabel: 'Choose a document',
+      vaticanTab: 'Vatican · Visit Guide & Photos',
       pageTitle: 'Rome Itinerary · 2026 Admission & Transit Guide | Slow Travel',
       unavailable: 'This document could not be displayed. Please refresh the page.'
     },
     zh: {
       title: '罗马行程 · 2026年门票与交通指南',
       intro: '可查看11月29日至12月4日的总行程、OZ562返程航班罢工影响指南、门票价格与省钱指南，以及地铁和公共交通指南。',
-      sourceNote: '原有行程与交通文档保留提供的原文。新增的古罗马指南依据官方资料另行撰写。',
+      sourceNote: '原有行程与交通文档保留提供的原文。古罗马指南依据官方资料撰写；梵蒂冈标签汇集了您提供的三份指南与照片。',
       back: '返回行程规划', language: '显示语言', eyebrow: 'ROME · 2026',
       masterTab: '5晚6天总行程', strikeTab: '12月4日罢工 · OZ562返程指南',
       pricesTab: '2026年门票价格 · 省钱技巧', metroTab: '地铁与交通指南', ancientTab: '斗兽场 · 罗马广场 · 帕拉蒂尼山', tabsLabel: '选择文档',
+      vaticanTab: '梵蒂冈 · 参观指南与照片',
       pageTitle: '罗马行程 · 2026年门票与交通指南 | Slow Travel',
       unavailable: '无法显示此文档，请刷新页面。'
     },
     ja: {
       title: 'ローマ日程・2026年入場料・交通ガイド',
       intro: '11月29日〜12月4日のマスタースケジュール、OZ562帰国便へのストライキ影響ガイド、入場料・節約ガイド、地下鉄・交通ガイドを確認できます。',
-      sourceNote: '既存の日程・交通文書は提供された原文を保持しています。新しい古代ローマガイドは公式資料を基に別途作成しました。',
+      sourceNote: '既存の日程・交通文書は提供された原文を保持しています。古代ローマガイドは公式資料を基にし、バチカンタブには提供された3件のガイドと写真をまとめています。',
       back: 'プランナーに戻る', language: '表示言語', eyebrow: 'ROME · 2026',
       masterTab: '5泊6日マスタースケジュール', strikeTab: '12/4ストライキ・OZ562帰国ガイド',
       pricesTab: '2026年入場料・節約のヒント', metroTab: '地下鉄・交通ガイド', ancientTab: 'コロッセオ・フォロ・パラティーノ', tabsLabel: '文書を選択',
+      vaticanTab: 'バチカン・訪問ガイドと写真',
       pageTitle: 'ローマ日程・2026年入場料・交通ガイド | Slow Travel',
       unavailable: 'この文書を表示できません。ページを再読み込みしてください。'
     }
@@ -48,7 +52,7 @@
   const content = document.getElementById('romeDocumentContent');
   const tabButtons = Array.from(document.querySelectorAll('[data-document]'));
   const validLang = (value) => Object.prototype.hasOwnProperty.call(UI, value) ? value : 'ko';
-  const validDoc = (value) => ['master', 'strike', 'prices', 'metro', 'ancient'].includes(value) ? value : 'master';
+  const validDoc = (value) => ['master', 'strike', 'prices', 'metro', 'ancient', 'vatican'].includes(value) ? value : 'master';
 
   let currentLang = validLang(query.get('lang') || readStoredLanguage());
   let currentDoc = validDoc(query.get('doc'));

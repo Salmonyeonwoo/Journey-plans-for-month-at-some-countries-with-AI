@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261130_rome_ancient_v1)
+// SlowTravel Mobile Offline Service Worker (v20261201_vatican_v1)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261130_rome_ancient_v1';
+const CACHE_NAME = 'slowtravel-offline-v20261201_vatican_v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -22,6 +22,24 @@ const PRECACHE_ASSETS = [
   './img/rome-ancient-user-photos/1000346038.webp',
   './img/rome-ancient-user-photos/1000346047.webp',
   './img/rome-ancient-user-photos/1000346055.webp',
+  './img/vatican-visit-user-photos/1000346306.webp',
+  './img/vatican-visit-user-photos/1000346313.webp',
+  './img/vatican-visit-user-photos/1000346323.webp',
+  './img/vatican-visit-user-photos/1000346324.webp',
+  './img/vatican-visit-user-photos/1000346363.webp',
+  './img/vatican-visit-user-photos/1000346370.webp',
+  './img/vatican-visit-user-photos/1000346373.webp',
+  './img/vatican-visit-user-photos/1000346386.webp',
+  './img/vatican-visit-user-photos/1000346389.webp',
+  './img/vatican-visit-user-photos/1000346409.webp',
+  './img/vatican-visit-user-photos/1000346414.webp',
+  './img/vatican-visit-user-photos/1000346424.webp',
+  './img/vatican-visit-user-photos/1000346433.webp',
+  './img/vatican-visit-user-photos/1000346436.webp',
+  './img/vatican-visit-user-photos/1000346437.webp',
+  './img/vatican-visit-user-photos/1000346438.webp',
+  './img/vatican-visit-user-photos/1000346439.webp',
+  './img/vatican-visit-user-photos/1000346440.webp',
   './manifest.json',
   './css/style.css',
   './css/activity-guide.css',

@@ -148,6 +148,9 @@
 .rome-document-content .rome-photo { margin: 18px 0 22px; padding: 0; overflow: hidden; background: #f5f7f1; border: 1px solid #dfe5db; border-radius: 12px; }
 .rome-document-content .rome-photo img { display: block; width: 100%; height: auto; }
 .rome-document-content .rome-photo figcaption { padding: 10px 13px; color: #53645a; font-size: 13px; line-height: 1.65; }
+.rome-document-content .vatican-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 24px; }
+.rome-document-content .vatican-photo-grid .rome-photo { margin: 0; }
+.rome-document-content .vatican-photo-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
 
 @media (max-width: 640px) {
   .rome-itinerary-launch { align-items: flex-start; gap: 10px; padding: 14px 12px; }
@@ -175,6 +178,7 @@
   .rome-document-content table { min-width: 580px; font-size: 12px; }
   .rome-document-content th,
   .rome-document-content td { padding: 8px 9px; }
+  .rome-document-content .vatican-photo-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rome-itinerary-launch { transition: none; }
