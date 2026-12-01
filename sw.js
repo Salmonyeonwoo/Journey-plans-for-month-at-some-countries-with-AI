@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261201_vatican_v1)
+// SlowTravel Mobile Offline Service Worker (v20261201_vatican_v2)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261201_vatican_v1';
+const CACHE_NAME = 'slowtravel-offline-v20261201_vatican_v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -40,6 +40,35 @@ const PRECACHE_ASSETS = [
   './img/vatican-visit-user-photos/1000346438.webp',
   './img/vatican-visit-user-photos/1000346439.webp',
   './img/vatican-visit-user-photos/1000346440.webp',
+  './img/vatican-artworks/1000346393.webp',
+  './img/vatican-artworks/1000346463.webp',
+  './img/vatican-artworks/1000346464.webp',
+  './img/vatican-artworks/1000346465.webp',
+  './img/vatican-artworks/1000346467.webp',
+  './img/vatican-artworks/1000346468.webp',
+  './img/vatican-artworks/1000346469.webp',
+  './img/vatican-artworks/1000346470.webp',
+  './img/vatican-artworks/1000346471.webp',
+  './img/vatican-artworks/1000346472.webp',
+  './img/vatican-artworks/1000346473.webp',
+  './img/vatican-artworks/1000346474.webp',
+  './img/vatican-artworks/1000346475.webp',
+  './img/vatican-artworks/1000346480.webp',
+  './img/vatican-artworks/1000346481.webp',
+  './img/vatican-artworks/1000346482.webp',
+  './img/vatican-artworks/1000346483.webp',
+  './img/vatican-artworks/1000346484.webp',
+  './img/vatican-artworks/1000346486.webp',
+  './img/vatican-artworks/1000346516.webp',
+  './img/vatican-artworks/1000346525.webp',
+  './img/vatican-artworks/1000346529.webp',
+  './img/vatican-artworks/1000346552.webp',
+  './img/vatican-artworks/1000346557.webp',
+  './img/vatican-artworks/1000346561.webp',
+  './img/vatican-artworks/1000346562.webp',
+  './img/vatican-artworks/1000346563.webp',
+  './img/vatican-artworks/1000346564.webp',
+  './img/vatican-artworks/1000346583.webp',
   './manifest.json',
   './css/style.css',
   './css/activity-guide.css',

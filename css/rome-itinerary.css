@@ -152,6 +152,24 @@
 .rome-document-content .vatican-photo-grid .rome-photo { margin: 0; }
 .rome-document-content .vatican-photo-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
 
+.rome-document-content .vatican-artworks-review { scroll-margin-top: 78px; }
+.rome-document-content .vatican-artwork-intro { margin: 12px 0 16px; color: #475b50; }
+.rome-document-content .vatican-sistine-note { margin: 16px 0 22px; padding: 13px 15px; color: #553b20; background: #fbf4e7; border: 1px solid #e7d7b9; border-radius: 12px; font-size: 13px; line-height: 1.7; }
+.rome-document-content .vatican-sistine-note a { display: inline-block; margin-left: 4px; }
+.rome-document-content .vatican-artwork-gallery { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0 26px; }
+.rome-document-content .vatican-artwork-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin: 0; padding: 14px; background: #fff; border: 1px solid #dfe5db; border-radius: 14px; box-shadow: 0 4px 12px rgba(42, 52, 46, .045); }
+.rome-document-content .vatican-artwork-photos { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.rome-document-content .vatican-artwork-photo { min-width: 0; margin: 0; padding: 8px; background: #f2f3ee; border: 1px solid #e4e8e0; border-radius: 10px; }
+.rome-document-content .vatican-artwork-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #f2f3ee; }
+.rome-document-content .vatican-artwork-photo figcaption { padding: 8px 4px 0; color: #64736b; font-size: 11px; line-height: 1.5; }
+.rome-document-content .vatican-artwork-copy { min-width: 0; }
+.rome-document-content .vatican-artwork-copy h3 { margin: 0 0 10px; color: #214936; font-size: 19px; line-height: 1.35; }
+.rome-document-content .vatican-artwork-copy p { margin: 9px 0; }
+.rome-document-content .vatican-artwork-badge { display: inline-block; margin: 0 0 8px !important; padding: 4px 8px; color: #5b4931; background: #f6eddc; border: 1px solid #e8d8ba; border-radius: 999px; font-size: 11px !important; font-weight: 750; line-height: 1.45 !important; }
+.rome-document-content .vatican-artwork-caveat { padding-left: 10px; color: #5f594e; border-left: 3px solid #c5a877; font-size: 12px !important; line-height: 1.65 !important; }
+.rome-document-content .vatican-artwork-sources { color: #526258; font-size: 11px !important; line-height: 1.6 !important; overflow-wrap: anywhere; }
+.rome-document-content .vatican-artwork-no-source { color: #68736d; font-style: italic; }
+
 @media (max-width: 640px) {
   .rome-itinerary-launch { align-items: flex-start; gap: 10px; padding: 14px 12px; }
   .rome-itinerary-launch-icon { flex-basis: 38px; width: 38px; height: 38px; font-size: 20px; }
@@ -179,6 +197,9 @@
   .rome-document-content th,
   .rome-document-content td { padding: 8px 9px; }
   .rome-document-content .vatican-photo-grid { grid-template-columns: 1fr; }
+  .rome-document-content .vatican-artwork-card { grid-template-columns: 1fr; gap: 13px; padding: 11px; }
+  .rome-document-content .vatican-artwork-photo img { max-height: none; }
+  .rome-document-content .vatican-artwork-copy h3 { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rome-itinerary-launch { transition: none; }

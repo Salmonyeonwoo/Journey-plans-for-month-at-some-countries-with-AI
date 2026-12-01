@@ -9,6 +9,13 @@ const expected = [
   '1000346373', '1000346386', '1000346389', '1000346409', '1000346414', '1000346424',
   '1000346433', '1000346436', '1000346437', '1000346438', '1000346439', '1000346440'
 ];
+const expectedArtworks = [
+  '1000346393', '1000346463', '1000346464', '1000346468', '1000346465', '1000346467',
+  '1000346469', '1000346470', '1000346471', '1000346472', '1000346473', '1000346474',
+  '1000346475', '1000346480', '1000346481', '1000346482', '1000346483', '1000346484',
+  '1000346486', '1000346516', '1000346525', '1000346529', '1000346552', '1000346557',
+  '1000346561', '1000346562', '1000346563', '1000346564', '1000346583'
+];
 const bundle = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'js/rome-itinerary-content.js'), 'utf8'), bundle);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'js/rome-ancient-guide-content.js'), 'utf8'), bundle);
@@ -17,7 +24,7 @@ for (const lang of languages) {
   const ids = [...markdown.matchAll(/img\/vatican-visit-user-photos\/(\d+)\.webp/g)].map(m => m[1]);
   assert.deepEqual(ids, expected, `all source photos appear in order for ${lang}`);
   assert.equal((markdown.match(/<figure class="rome-photo">/g) || []).length, 18, `${lang}: figure count`);
-  assert.equal((markdown.match(/<figcaption>/g) || []).length, 18, `${lang}: caption count`);
+  assert.equal((markdown.match(/<figure class="rome-photo">[\s\S]*?<figcaption>/g) || []).length, 18, `${lang}: caption count`);
   for (const id of expected) {
     const image = path.join(root, `img/vatican-visit-user-photos/${id}.webp`);
     assert.ok(fs.statSync(image).size > 0, `${id} optimized photo exists`);
@@ -25,7 +32,22 @@ for (const lang of languages) {
   const html = bundle.window.ROME_ITINERARY_CONTENT[lang];
   assert.ok(html.vatican, `${lang}: rendered Vatican document exists`);
   assert.equal((html.vatican.match(/<figure class="rome-photo">/g) || []).length, 18, `${lang}: rendered figures`);
-  assert.equal((html.vatican.match(/<figcaption>/g) || []).length, 18, `${lang}: rendered captions`);
+  assert.equal((html.vatican.match(/<figure class="rome-photo">[\s\S]*?<figcaption>/g) || []).length, 18, `${lang}: rendered captions`);
+  const artworkIds = [...markdown.matchAll(/img\/vatican-artworks\/(\d+)\.webp/g)].map(m => m[1]);
+  assert.deepEqual(artworkIds, expectedArtworks, `${lang}: all 29 artwork photos appear once in grouped order`);
+  assert.equal((markdown.match(/<article class="vatican-artwork-card"/g) || []).length, 27, `${lang}: 27 grouped artwork cards`);
+  assert.equal((markdown.match(/<figure class="vatican-artwork-photo">/g) || []).length, 29, `${lang}: 29 uncropped artwork photos`);
+  assert.equal((markdown.match(/data-match-status="probable"/g) || []).length, 3, `${lang}: probable IDs remain qualified`);
+  assert.equal((markdown.match(/data-match-status="unresolved"/g) || []).length, 8, `${lang}: unresolved IDs remain qualified`);
+  assert.match(markdown, /organizza-visita\/consigli-utili\.html/, `${lang}: official Sistine photography rule linked`);
+  assert.doesNotMatch(markdown, /img\/vatican-artworks\/[^" ]*sistine/i, `${lang}: no Sistine image is invented`);
+  for (const id of expectedArtworks) {
+    const image = path.join(root, `img/vatican-artworks/${id}.webp`);
+    assert.ok(fs.statSync(image).size > 0, `${id} optimized artwork photo exists`);
+  }
+  assert.match(html.vatican, /id="vatican-artworks-review"/, `${lang}: artwork section renders`);
+  assert.equal((html.vatican.match(/<article class="vatican-artwork-card"/g) || []).length, 27, `${lang}: rendered artwork cards`);
+  assert.equal((html.vatican.match(/<figure class="vatican-artwork-photo">/g) || []).length, 29, `${lang}: rendered artwork photos`);
   assert.doesNotMatch(html.vatican, /\$/, `${lang}: raw inline-math delimiters are not shown`);
   assert.match(html.vatican, /7°C/, `${lang}: temperature is rendered as readable text`);
   assert.match(html.vatican, /40 × 35 × 15 cm/, `${lang}: bag dimensions are rendered readably`);
@@ -41,4 +63,6 @@ assert.match(page, /id="romeTabVatican"[^>]*data-document="vatican"/);
 assert.match(controller, /'ancient', 'vatican'/);
 assert.match(builder, /"vatican": "vatican_guide\.md"/);
 for (const id of expected) assert.ok(serviceWorker.includes(`img/vatican-visit-user-photos/${id}.webp`), `${id} precached`);
-console.log('Vatican guide: four locales, three supplied texts, 18 photos/captions, existing documents, tab and offline assets verified.');
+for (const id of expectedArtworks) assert.ok(serviceWorker.includes(`img/vatican-artworks/${id}.webp`), `${id} precached`);
+assert.match(serviceWorker, /slowtravel-offline-v20261201_vatican_v2/);
+console.log('Vatican guide: four locales, preserved 18 Basilica photos, 29 artwork photos in 27 cards, uncertainty labels, sources, tab and offline assets verified.');
