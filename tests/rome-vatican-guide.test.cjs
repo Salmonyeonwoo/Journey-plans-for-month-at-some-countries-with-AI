@@ -41,6 +41,16 @@ for (const lang of languages) {
   assert.equal((markdown.match(/data-match-status="unresolved"/g) || []).length, 8, `${lang}: unresolved IDs remain qualified`);
   assert.match(markdown, /organizza-visita\/consigli-utili\.html/, `${lang}: official Sistine photography rule linked`);
   assert.doesNotMatch(markdown, /img\/vatican-artworks\/[^" ]*sistine/i, `${lang}: no Sistine image is invented`);
+  const sistineGuide = markdown.match(/<!-- sistine-artwork-guide:start -->([\s\S]*?)<!-- sistine-artwork-guide:end -->/);
+  assert.ok(sistineGuide, `${lang}: text-only Sistine guide exists`);
+  assert.equal((sistineGuide[1].match(/^### /gm) || []).length, 5, `${lang}: five concise artwork entries`);
+  assert.equal((sistineGuide[1].match(/\]\(https:\/\/www\.museivaticani\.va\//g) || []).length, 5, `${lang}: one official source per artwork`);
+  assert.doesNotMatch(sistineGuide[1], /<img\b|!\[|img\/(?:vatican-artworks|vatican-visit-user-photos)\//i, `${lang}: text-only section contains no image`);
+  const renderedSistineGuide = html.vatican.match(/<!-- sistine-artwork-guide:start -->([\s\S]*?)<!-- sistine-artwork-guide:end -->/);
+  assert.ok(renderedSistineGuide, `${lang}: text-only guide renders`);
+  assert.equal((renderedSistineGuide[1].match(/<h3\b/g) || []).length, 5, `${lang}: five rendered artwork entries`);
+  assert.equal((renderedSistineGuide[1].match(/href="https:\/\/www\.museivaticani\.va\//g) || []).length, 5, `${lang}: five rendered official links`);
+  assert.doesNotMatch(renderedSistineGuide[1], /<img\b/i, `${lang}: rendered Sistine section remains text-only`);
   for (const id of expectedArtworks) {
     const image = path.join(root, `img/vatican-artworks/${id}.webp`);
     assert.ok(fs.statSync(image).size > 0, `${id} optimized artwork photo exists`);
@@ -64,5 +74,5 @@ assert.match(controller, /'ancient', 'vatican'/);
 assert.match(builder, /"vatican": "vatican_guide\.md"/);
 for (const id of expected) assert.ok(serviceWorker.includes(`img/vatican-visit-user-photos/${id}.webp`), `${id} precached`);
 for (const id of expectedArtworks) assert.ok(serviceWorker.includes(`img/vatican-artworks/${id}.webp`), `${id} precached`);
-assert.match(serviceWorker, /slowtravel-offline-v20261201_vatican_v2/);
+assert.match(serviceWorker, /slowtravel-offline-v20261201_sistine_v1/);
 console.log('Vatican guide: four locales, preserved 18 Basilica photos, 29 artwork photos in 27 cards, uncertainty labels, sources, tab and offline assets verified.');
