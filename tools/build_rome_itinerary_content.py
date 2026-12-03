@@ -23,6 +23,7 @@ DOCUMENTS = {
     "prices": "ticket_savings.md",
     "metro": "metro_transit.md",
     "vatican": "vatican_guide.md",
+    "local": "local_rome_guide.md",
 }
 EXTENSIONS = ["tables", "fenced_code", "sane_lists", "toc"]
 

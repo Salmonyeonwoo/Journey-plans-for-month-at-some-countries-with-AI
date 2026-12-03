@@ -116,6 +116,17 @@ Unlike Naples city buses, red contactless terminals are installed on the **metro
 * There is absolutely no need to buy a `€15 ~ €29` transport pass or a `€38 ~ €62.90` Roma Pass in advance! **Just tap `Tap & Go` with each person’s own card/phone whenever you ride**; on days you ride less, you pay only `€1.50~€4.50`, and on days you ride more, the automatic `€8.50` cap applies, **guaranteeing the lowest price**.
 * What’s more, this completely eliminates the risk of an on-the-spot fine (**`€54.90 ~ €104.90`**) for being caught forgetting to validate a paper ticket!
 
+### 🚨 If a Bus Tap & Go Terminal Is Not Working
+
+- A bus may have Tap & Go terminals at more than one door. If it is safe and practical to move, check the terminals at the other doors as well.
+- If no terminal works, or moving is difficult, record the red indicator, error message, or lack of response. A record may help explain what happened, but it does not replace a valid ticket or guarantee exemption from a fine.
+- If possible, use another working terminal or obtain a valid Roma BIT (`€1.50`) through one of the apps listed in the provided materials: MooneyGo, DropTicket, or TicketAppy. Apps, prices, and availability can change; check current official information.
+- **Do not assume that a malfunctioning terminal by itself permits you to ride without a valid ticket.**
+
+> “Scusi, la macchinetta Tap & Go è guasta e non funziona per nessuno. Volevamo pagare con la carta.”
+>
+> “Excuse me, the Tap & Go machine is out of order and isn’t working for anyone. We wanted to pay by card.”
+
 ### ⚠️ 3 Things to Keep in Mind When Using Rome Public Transport
 1. **⏰ Metro operating hours:** Sunday–Thursday **`05:30 ~ 23:30`** / Friday·Saturday **`05:30 ~ 01:30`** *(after the last train, night bus routes `N` operate)*
 2. **🚨 Areas with the most pickpocketing:** The metro **`Termini` transfer passage · `Spagna` · `Ottaviano` · `Colosseo`** and city buses **`40` · `64`** are the places in Rome where pickpocketing is most rampant. When boarding, always wear your bag in front of your body and hold the zipper firmly with your hand!

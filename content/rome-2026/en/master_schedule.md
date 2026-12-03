@@ -25,6 +25,28 @@ We’ve especially reworked the route to avoid days when it’s easy to make a w
 
 > 💡 **③ 백열남 video’s key warning tip:** Avoid restaurants in Rome advertised by dining-discount apps (`TheFork`, etc.) as offering **'up to `$50\%$` off**; many are trap establishments that have raised their prices in advance or have lower quality. It’s much more worthwhile to go to regular-price restaurants verified by thousands to tens of thousands of reviews, like the ones above!
 
+### 🍽️ Additional Restaurant Recommendation: Mangianapoli Levio
+
+[Mangianapoli Levio map](https://maps.app.goo.gl/PrmJmucWpphy1B138) · Address: Via Egerio Levio, 28, Roma · Hours were not included in the supplied materials; check before visiting.
+
+The descriptions and prices below are based on the menu guide provided by the user. Confirm the current menu and prices with the restaurant before ordering. The provided menu PDF did not include food photographs; no photos have been added.
+
+#### *Impepata di cozze* (€10) — Steamed Mussels
+
+The guide describes black mussels steamed with whole peppercorns, olive oil, and garlic, without cream or a rich tomato sauce, served with a clear, spicy golden broth. It recommends adding lemon and dipping the pizza crust or bread served with the meal into the remaining broth.
+
+#### *Bufalina* (€13) — Signature Wood-Fired Pizza
+
+A pizza with a thick, puffed-up crust filled with ricotta, and a center topped with tomato sauce, fresh buffalo mozzarella, and basil. Its signature feature is the ricotta gently oozing from the edge when the pizza is cut.
+
+#### *Risotto alla crema di scampi* (€13) — Scampi Cream Risotto
+
+This pale orange risotto combines the flavor of scampi with cream, and is described as having pieces of shrimp among the grains of rice. If you prefer your rice cooked soft, you can ask **“Ben cotto, per favore.”** (Well cooked, please.)
+
+#### *Spaghetti alle vongole in bianco* (€15) — White Clam Pasta
+
+This is an *in bianco* style with no tomato. Clams sautéed in their shells are combined with olive oil, garlic, and chopped parsley to coat the pasta. It is recommended as a dish that balances the flavors when ordered with pizza or risotto.
+
 ---
 
 ## 🌃 PART 2. A glance at “Almost `€0` in transport costs for Mom! Rome’s 5 great night-view marathon every night”

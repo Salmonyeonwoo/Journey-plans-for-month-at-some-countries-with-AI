@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261201_sistine_v1)
+// SlowTravel Mobile Offline Service Worker (v20261203_local_v1)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261201_sistine_v1';
+const CACHE_NAME = 'slowtravel-offline-v20261203_local_v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -22,6 +22,10 @@ const PRECACHE_ASSETS = [
   './img/rome-ancient-user-photos/1000346038.webp',
   './img/rome-ancient-user-photos/1000346047.webp',
   './img/rome-ancient-user-photos/1000346055.webp',
+  './img/rome-local-user-photos/1000346726.webp',
+  './img/rome-local-user-photos/1000346732.webp',
+  './img/rome-local-user-photos/1000346735.webp',
+  './img/rome-local-user-photos/1000346752.webp',
   './img/vatican-visit-user-photos/1000346306.webp',
   './img/vatican-visit-user-photos/1000346313.webp',
   './img/vatican-visit-user-photos/1000346323.webp',

@@ -70,9 +70,11 @@ const controller = fs.readFileSync(path.join(root, 'js/rome-itinerary-page.js'),
 const builder = fs.readFileSync(path.join(root, 'tools/build_rome_itinerary_content.py'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 assert.match(page, /id="romeTabVatican"[^>]*data-document="vatican"/);
-assert.match(controller, /'ancient', 'vatican'/);
+assert.match(page, /id="romeTabLocal"[^>]*data-document="local"/);
+assert.match(controller, /'ancient', 'vatican', 'local'/);
 assert.match(builder, /"vatican": "vatican_guide\.md"/);
+assert.match(builder, /"local": "local_rome_guide\.md"/);
 for (const id of expected) assert.ok(serviceWorker.includes(`img/vatican-visit-user-photos/${id}.webp`), `${id} precached`);
 for (const id of expectedArtworks) assert.ok(serviceWorker.includes(`img/vatican-artworks/${id}.webp`), `${id} precached`);
-assert.match(serviceWorker, /slowtravel-offline-v20261201_sistine_v1/);
+assert.match(serviceWorker, /slowtravel-offline-v20261203_local_v1/);
 console.log('Vatican guide: four locales, preserved 18 Basilica photos, 29 artwork photos in 27 cards, uncertainty labels, sources, tab and offline assets verified.');
