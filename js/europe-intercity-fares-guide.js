@@ -29,7 +29,11 @@
     nationalExpressYoung: { label: 'National Express — Young Persons Coachcard', url: 'https://www.nationalexpress.com/en/offers/coachcards/young-person' },
     omioFees: { label: 'Omio — Fees included in a booking', url: 'https://help.omio.com/hc/en-us/articles/13705582843292-What-fees-are-included-in-my-booking' },
     omioServiceFee: { label: 'Omio — Service fee and booking rate', url: 'https://help.omio.com/hc/en-us/articles/13705489840796-What-is-the-service-fee-What-is-the-booking-rate-Can-I-be-charged-with-both' },
-    omioChanges: { label: 'Omio — Ticket price changed before booking completed', url: 'https://help.omio.com/hc/en-us/articles/207086669-The-price-of-my-ticket-changed-before-I-finished-booking' }
+    omioChanges: { label: 'Omio — Ticket price changed before booking completed', url: 'https://help.omio.com/hc/en-us/articles/207086669-The-price-of-my-ticket-changed-before-I-finished-booking' },
+    rfiDirection: { label: 'RFI — Railway work protection instructions', url: 'https://www.rfi.it/content/dam/rfi/fornitori-e-gare/qualificazione-operatori-economici/informazioni-per-qualificarsi/regole-e-documentazione-abilitazioni/Istruzione_Protezione_Cantieri_RFI.pdf' },
+    ratpDirection: { label: 'RATP — Why does the Metro run right and RER A left?', url: 'https://www.youtube.com/watch?v=ZuQxGqgw-CQ' },
+    brasseyHistory: { label: 'Institution of Civil Engineers — Thomas Brassey', url: 'https://www.ice.org.uk/what-is-civil-engineering/meet-the-engineers/thomas-brassey' },
+    belgiumRailHistory: { label: 'Train World — The early days of Belgian railways', url: 'https://trainworld.be/en/collections/history-of-the-belgian-railways/1-the-early-days-1830-1835/' }
   };
 
   const COPY = {
@@ -267,6 +271,61 @@
     }
   };
 
+  const DIRECTION_COPY = {
+    ko: {
+      eyebrow: '열차 운행 방향 이해하기',
+      title: '열차가 달리는 쪽은 도로 규칙과 별개예요',
+      lead: '좌·우 운행은 열차가 진행하는 방향을 바라볼 때 어느 선로를 쓰는지를 뜻합니다. 자동차 도로의 통행 방향만으로 정해지지 않아요. 단선·복선, 신호 설비, 공사·운행 상황에 따라 같은 노선에서도 사용 선로가 달라질 수 있습니다.',
+      italyTitle: '이탈리아 간선철도',
+      italy: '철도 인프라 운영사 RFI는 복선의 기본 선로를 진행 방향 기준 왼쪽으로 안내합니다. 다만 양방향 운행 설비가 있는 구간에서는 반대 선로도 사용할 수 있고, 운행 장애 때 운용이 달라질 수 있습니다.',
+      parisTitle: '파리의 지하철과 광역철도',
+      paris: '파리에서는 Métro가 오른쪽, RER A가 왼쪽으로 운행합니다. 같은 도시에서도 지하철과 광역철도는 서로 다른 운행 체계를 쓸 수 있어요.',
+      advice: '여행 중에는 국가별 좌·우 표를 외우기보다 승차권과 역 전광판의 열차 번호·목적지·플랫폼을 확인하세요. 간선철도 방향만으로 도시 지하철의 방향을 추정하지 않는 편이 안전합니다.',
+      history: '영국 시공사가 파리–루앙 초기 노선 공사에 참여했고, 벨기에 철도 기획자들도 영국을 방문해 철도 건설을 살폈습니다. 그러나 이런 사례만으로 유럽 대륙 전체의 운행 방향을 하나의 영국식 표준으로 설명할 수는 없습니다.',
+      sourcesLabel: '근거 자료',
+      sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
+    },
+    en: {
+      eyebrow: 'Understanding train running direction',
+      title: 'Which side trains use is separate from road traffic',
+      lead: 'Left- or right-running describes which track a train uses when viewed in its direction of travel. It is not determined by the side of the road used by cars. Single or double track, signalling, works and operating conditions can change the track used, even along one route.',
+      italyTitle: 'Italian mainline rail',
+      italy: 'RFI, Italy’s rail infrastructure manager, treats the left-hand track as the normal track on double-track lines. However, bidirectional signalling can allow use of the opposite track, and disruptions can change operations.',
+      parisTitle: 'Paris Metro and regional rail',
+      paris: 'In Paris, the Metro runs on the right while RER A runs on the left. Metro and regional rail can use different operating systems even in the same city.',
+      advice: 'For a trip, check the train number, destination and platform shown on your ticket and station displays instead of memorizing a country-wide left/right rule. Do not infer a city metro’s direction from its mainline railway.',
+      history: 'British contractors worked on the early Paris–Rouen railway, and early Belgian railway planners studied railway construction in Britain. Those examples do not establish one British rule for running direction across continental Europe.',
+      sourcesLabel: 'Sources',
+      sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
+    },
+    ja: {
+      eyebrow: '列車の走行方向について',
+      title: '列車の走行方向は道路交通とは別のルールです',
+      lead: '左側・右側運行とは、列車の進行方向を向いたときにどちらの線路を使うかを指します。自動車が道路のどちら側を走るかで決まるわけではありません。単線・複線、信号設備、工事や運行状況によって、同じ路線でも使う線路が変わることがあります。',
+      italyTitle: 'イタリアの幹線鉄道',
+      italy: 'イタリアの鉄道インフラ管理者RFIは、複線では進行方向に向かって左側の線路を通常線としています。ただし、双方向信号設備がある区間では反対側の線路も使え、運行障害などで運用が変わることがあります。',
+      parisTitle: 'パリのメトロと近郊鉄道',
+      paris: 'パリではメトロは右側、RER Aは左側を走ります。同じ都市でも、地下鉄と近郊鉄道では異なる運行方式が使われることがあります。',
+      advice: '旅行中は国ごとの左右一覧を覚えるより、乗車券や駅の表示で列車番号・行先・ホームを確認してください。幹線鉄道の方向から都市のメトロの方向を推測しないようにしましょう。',
+      history: '英国の建設会社は初期のパリ〜ルーアン鉄道工事に参加し、ベルギーの初期鉄道計画者も英国を訪れて鉄道建設を調査しました。ただし、こうした事例だけで欧州大陸全体の走行方向を単一の英国式標準で説明することはできません。',
+      sourcesLabel: '出典',
+      sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
+    },
+    zh: {
+      eyebrow: '了解列车的行驶方向',
+      title: '列车行驶在哪一侧，与道路通行规则是两回事',
+      lead: '左侧或右侧行驶，是指沿列车行驶方向看，它使用哪条股道。不能根据汽车靠左或靠右通行来推断。单线或复线、信号设备、施工和运营情况都可能改变所用股道，同一条线路也可能如此。',
+      italyTitle: '意大利干线铁路',
+      italy: '意大利铁路基础设施管理方RFI将复线中列车行进方向左侧的股道作为通常使用的正线。不过，设有双向信号的区间也可使用另一条股道，发生运营中断时运行方式也可能改变。',
+      parisTitle: '巴黎地铁与区域铁路',
+      paris: '在巴黎，地铁靠右行驶，而RER A靠左行驶。即使在同一城市，地铁和区域铁路也可能采用不同的运行系统。',
+      advice: '出行时，与其记住各国统一的左右规则，不如核对车票和车站显示屏上的车次、目的地与站台。不要根据干线铁路的方向推断城市地铁的方向。',
+      history: '英国承包商参与了早期巴黎—鲁昂铁路的建设，早期比利时铁路规划者也曾赴英国考察铁路建设。但这些实例不足以证明整个欧洲大陆的铁路行驶方向都源自一套统一的英国标准。',
+      sourcesLabel: '资料来源',
+      sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
+    }
+  };
+
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   function sourceLinks(ids, lang) {
@@ -283,6 +342,7 @@
     if (!mount) return false;
     const locale = COPY[lang] ? lang : 'ko';
     const copy = COPY[locale];
+    const direction = DIRECTION_COPY[locale];
     const cards = copy.cards.map((card) => `
       <article class="eif-card">
         <h3>${escapeHtml(card.title)}</h3>
@@ -303,6 +363,19 @@
         <h3 class="eif-case-heading">${escapeHtml(copy.casesTitle)}</h3>
         <div class="eif-cards">${cards}</div>
         <p class="eif-disclaimer">${escapeHtml(copy.disclaimer)}</p>
+        <section class="eif-direction" aria-labelledby="eif-direction-title">
+          <p class="eif-kicker">${escapeHtml(direction.eyebrow)}</p>
+          <h3 id="eif-direction-title">${escapeHtml(direction.title)}</h3>
+          <p class="eif-direction-lead">${escapeHtml(direction.lead)}</p>
+          <div class="eif-direction-grid">
+            <article class="eif-direction-card"><h4>${escapeHtml(direction.italyTitle)}</h4><p>${escapeHtml(direction.italy)}</p></article>
+            <article class="eif-direction-card"><h4>${escapeHtml(direction.parisTitle)}</h4><p>${escapeHtml(direction.paris)}</p></article>
+          </div>
+          <aside class="eif-direction-note"><strong>${escapeHtml(locale === 'ko' ? '여행자 팁' : locale === 'ja' ? '旅行のヒント' : locale === 'zh' ? '出行提示' : 'Travel tip')}</strong><p>${escapeHtml(direction.advice)}</p></aside>
+          <p class="eif-direction-history">${escapeHtml(direction.history)}</p>
+          <p class="eif-kicker">${escapeHtml(direction.sourcesLabel)}</p>
+          <div class="eif-sources">${sourceLinks(direction.sources, locale)}</div>
+        </section>
       </section>`;
     return true;
   }
@@ -346,5 +419,5 @@
   addChatChips();
   window.renderEuropeIntercityFaresGuide = renderEuropeIntercityFaresGuide;
   window.buildEuropeFareChatResponse = buildEuropeFareChatResponse;
-  window.EUROPE_INTERCITY_FARES = { languages: LANGS.slice(), content: COPY, sources: SOURCES, render: renderEuropeIntercityFaresGuide, respond: buildEuropeFareChatResponse };
+  window.EUROPE_INTERCITY_FARES = { languages: LANGS.slice(), content: COPY, direction: DIRECTION_COPY, sources: SOURCES, render: renderEuropeIntercityFaresGuide, respond: buildEuropeFareChatResponse };
 })();
