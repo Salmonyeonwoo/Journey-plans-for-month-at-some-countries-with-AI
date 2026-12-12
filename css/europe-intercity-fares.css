@@ -37,6 +37,22 @@
 .eif-direction-note { margin-top: 12px; padding: 13px 15px; border-left: 4px solid #d39a52; border-radius: 9px; background: #fff7e8; }
 .eif-direction-note strong { display: block; margin-bottom: 5px; color: #764b16; }
 .eif-direction-history { margin: 13px 0 16px; color: #5c665f; font-size: .9rem; line-height: 1.55; }
+.eif-country-table-section { margin-top: 22px; }
+.eif-country-table-title { margin: 0 0 7px; color: #234a38; font-size: 1.06rem; line-height: 1.4; }
+.eif-country-table-intro { margin: 0 0 12px; color: #526159; font-size: .91rem; line-height: 1.6; }
+.eif-country-table-wrap { min-width: 0; }
+.eif-country-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; overflow: hidden; border: 1px solid #d9e4dc; border-radius: 12px; background: #fff; }
+.eif-country-table th, .eif-country-table td { padding: 11px 10px; border-bottom: 1px solid #e5ece7; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.eif-country-table thead th { background: #eaf2ec; color: #234a38; font-size: .8rem; line-height: 1.35; }
+.eif-country-table tbody th { width: 12%; color: #233f33; font-size: .9rem; line-height: 1.5; }
+.eif-country-table td { color: #45564d; font-size: .86rem; line-height: 1.55; }
+.eif-country-table tr:last-child > * { border-bottom: 0; }
+.eif-country-table th:nth-child(1) { width: 12%; }
+.eif-country-table th:nth-child(2) { width: 27%; }
+.eif-country-table th:nth-child(3) { width: 39%; }
+.eif-country-table th:nth-child(4) { width: 22%; }
+.eif-country-table .eif-country-sources { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+.eif-country-table .eif-country-sources a { max-width: 100%; min-height: 30px; padding: 5px 8px; border-radius: 9px; font-size: .72rem; line-height: 1.35; overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   .eif-guide { margin: 16px 0 28px; padding: 16px 14px; border-radius: 15px; }
   .eif-checklist, .eif-cards, .eif-direction-grid { grid-template-columns: 1fr; }
@@ -44,4 +60,14 @@
   .eif-direction { padding: 15px 13px; }
   .eif-direction-card { padding: 13px; }
   .eif-sources a { font-size: .76rem; }
+  .eif-country-table { display: block; width: 100%; overflow: visible; border: 0; background: transparent; }
+  .eif-country-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .eif-country-table tbody { display: block; width: 100%; }
+  .eif-country-table tr { display: block; width: 100%; margin: 0 0 11px; overflow: hidden; border: 1px solid #d9e4dc; border-radius: 12px; background: #fff; box-shadow: 0 2px 7px rgba(40, 60, 48, .04); }
+  .eif-country-table th, .eif-country-table td, .eif-country-table tbody th { display: block; width: 100%; padding: 10px; border-bottom: 1px solid #e7eee9; font-size: .82rem; }
+  .eif-country-table th:nth-child(n) { width: 100%; }
+  .eif-country-table th::before, .eif-country-table td::before { display: block; margin-bottom: 4px; content: attr(data-label); color: #65766b; font-size: .74rem; font-weight: 800; line-height: 1.4; }
+  .eif-country-table tbody th { color: #233f33; background: #f5f9f6; }
+  .eif-country-table td:last-child { border-bottom: 0; }
+  .eif-country-table .eif-country-sources a { font-size: .72rem; }
 }

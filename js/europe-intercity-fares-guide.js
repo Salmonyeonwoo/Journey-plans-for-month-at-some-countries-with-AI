@@ -33,7 +33,14 @@
     rfiDirection: { label: 'RFI — Railway work protection instructions', url: 'https://www.rfi.it/content/dam/rfi/fornitori-e-gare/qualificazione-operatori-economici/informazioni-per-qualificarsi/regole-e-documentazione-abilitazioni/Istruzione_Protezione_Cantieri_RFI.pdf' },
     ratpDirection: { label: 'RATP — Why does the Metro run right and RER A left?', url: 'https://www.youtube.com/watch?v=ZuQxGqgw-CQ' },
     brasseyHistory: { label: 'Institution of Civil Engineers — Thomas Brassey', url: 'https://www.ice.org.uk/what-is-civil-engineering/meet-the-engineers/thomas-brassey' },
-    belgiumRailHistory: { label: 'Train World — The early days of Belgian railways', url: 'https://trainworld.be/en/collections/history-of-the-belgian-railways/1-the-early-days-1830-1835/' }
+    belgiumRailHistory: { label: 'Train World — The early days of Belgian railways', url: 'https://trainworld.be/en/collections/history-of-the-belgian-railways/1-the-early-days-1830-1835/' },
+    infrabelDirection: { label: 'Infrabel — Module d’introduction à la sécurité pour les entrepreneurs', url: 'https://infrabel.be/sites/default/files/wysiwyg-files/Module%20d%E2%80%99introduction%20a%CC%80%20la%20se%CC%81curite%CC%81%20pour%20les%20entrepreneurs%5B68%5D.pdf' },
+    trafikverketDirection: { label: 'Trafikverket — Plan- och miljöbeskrivning', url: 'https://bransch.trafikverket.se/contentassets/443f1caa5a8840c7bc4a9ae9fc9ce59d/granskning/plan_och_miljobeskrivning.pdf' },
+    trafikverketMalmoException: { label: 'Trafikverket — Kapacitetsplan Malmö–Lund T20', url: 'https://bransch.trafikverket.se/contentassets/089352f3b14946d59670a132d8fe6665/kapacitetsplan_malmo_lund_t20_v1_faststalld.pdf' },
+    adifDirection: { label: 'ADIF — Diccionario ferroviario: BAB', url: 'https://www.adif.es/comunicacion/diccionario-ferroviario' },
+    spainRailRegulation: { label: 'BOE — Reglamento de Circulación Ferroviaria, §1.5.1.12', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-8042' },
+    hzinfraDirection: { label: 'HŽ Infrastruktura — Network Statement 2025', url: 'https://eng.hzinfra.hr/wp-content/uploads/2024/04/E2025_I_NS.pdf' },
+    dbInfraGoDirection: { label: 'DB InfraGO — Richtlinie 408.0212', url: 'https://www.dbinfrago.com/resource/blob/13309938/be53e2de35c1f14ae6f55d22bd19852a/40800-ab-15-12-2024-data.pdf' }
   };
 
   const COPY = {
@@ -282,6 +289,17 @@
       paris: '파리에서는 Métro가 오른쪽, RER A가 왼쪽으로 운행합니다. 같은 도시에서도 지하철과 광역철도는 서로 다른 운행 체계를 쓸 수 있어요.',
       advice: '여행 중에는 국가별 좌·우 표를 외우기보다 승차권과 역 전광판의 열차 번호·목적지·플랫폼을 확인하세요. 간선철도 방향만으로 도시 지하철의 방향을 추정하지 않는 편이 안전합니다.',
       history: '영국 시공사가 파리–루앙 초기 노선 공사에 참여했고, 벨기에 철도 기획자들도 영국을 방문해 철도 건설을 살폈습니다. 그러나 이런 사례만으로 유럽 대륙 전체의 운행 방향을 하나의 영국식 표준으로 설명할 수는 없습니다.',
+      tableTitle: '공식 자료로 확인되는 국가별 사례',
+      tableIntro: '완전한 국가별 목록이 아닙니다. 각 행은 인용한 공식 자료가 명시한 철도망·구간에 한정하고, 확인된 예외나 노선별 차이를 함께 적었습니다. 근거를 확보하지 못한 국가는 방향을 추정해 넣지 않았으며, 도로 통행 방향으로 철도 방향을 추론하지 않았습니다.',
+      tableHeaders: ['국가', '확인된 운행 방향', '자료의 적용 범위·주의점', '공식 출처'],
+      tableRows: [
+        { country: '이탈리아', finding: '복선 중 양방향 운행 설비가 없는 구간: 진행 방향 기준 왼쪽 선로가 정규 선로(binario legale).', scope: 'RFI 지침의 해당 조건에 한정합니다. 양방향 운행 설비가 있는 구간이나 운행 장애 시에는 반대 선로를 사용할 수 있습니다.', sources: ['rfiDirection'] },
+        { country: '벨기에', finding: 'Infrabel은 벨기에 철도망에서 통상 진행 방향 기준 왼쪽으로 운행한다고 설명합니다.', scope: 'Infrabel 자료도 예외가 있음을 밝힙니다. 특정 구간·열차의 실제 운행은 현장 안내를 따르세요.', sources: ['infrabelDirection'] },
+        { country: '스웨덴', finding: 'Trafikverket은 스웨덴 철도망을 좌측 운행으로 명시합니다.', scope: 'Malmö–Lund 운행계획에는 일부 화물열차의 우측 운행 사례가 기록돼 있어, 예외 없는 규칙으로 확대하지 않습니다.', sources: ['trafikverketDirection', 'trafikverketMalmoException'] },
+        { country: '스페인', finding: '노선별 혼재: 국가 규정은 일부 노선의 우측 운행과 다른 노선의 좌측 운행을 모두 명시합니다. ADIF 자료는 BAB의 일반 원칙으로 우측을 설명합니다.', scope: '전국에 하나의 방향을 부여하지 않습니다. 해당 노선의 규정·운행 안내를 확인해야 합니다.', sources: ['adifDirection', 'spainRailRegulation'] },
+        { country: '크로아티아', finding: '우측 정규 선로는 양방향 운행 신호 설비가 있는 특정 복선 구간에서 확인됩니다.', scope: '인프라 운영사의 자료에 열거된 구간에만 해당하며, 전국 기본 방향으로 일반화하지 않습니다.', sources: ['hzinfraDirection'] },
+        { country: '독일', finding: 'DB InfraGO 규정 범위에서 복선 본선(open line)의 통상 운행 방향은 우측입니다.', scope: 'DB InfraGO 규정의 복선 본선에 관한 설명입니다. 역 접근부에서는 선로 배치에 따라 정규 선로가 왼쪽일 수도 있습니다.', sources: ['dbInfraGoDirection'] }
+      ],
       sourcesLabel: '근거 자료',
       sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
     },
@@ -295,6 +313,17 @@
       paris: 'In Paris, the Metro runs on the right while RER A runs on the left. Metro and regional rail can use different operating systems even in the same city.',
       advice: 'For a trip, check the train number, destination and platform shown on your ticket and station displays instead of memorizing a country-wide left/right rule. Do not infer a city metro’s direction from its mainline railway.',
       history: 'British contractors worked on the early Paris–Rouen railway, and early Belgian railway planners studied railway construction in Britain. Those examples do not establish one British rule for running direction across continental Europe.',
+      tableTitle: 'Country examples verified in official sources',
+      tableIntro: 'This is not a complete country list. Each row is limited to the railway scope stated in the cited official material; known exceptions and line-specific variation are noted. Countries without explicit supporting evidence are not assigned a direction, and road traffic is not used to infer rail direction.',
+      tableHeaders: ['Country', 'Verified running direction', 'Scope and caveats in the source', 'Official sources'],
+      tableRows: [
+        { country: 'Italy', finding: 'On double-track sections without bidirectional running equipment, the left-hand track in the direction of travel is the regular track (binario legale).', scope: 'Limited to the conditions in RFI’s instruction. The opposite track may be used where bidirectional equipment is provided or during disruptions.', sources: ['rfiDirection'] },
+        { country: 'Belgium', finding: 'Infrabel describes left-hand running as the usual direction on the Belgian railway network.', scope: 'Infrabel also notes exceptions. Check local operating information for a particular section or train.', sources: ['infrabelDirection'] },
+        { country: 'Sweden', finding: 'Trafikverket explicitly describes the Swedish railway network as left-running.', scope: 'A Malmö–Lund operating plan records right-hand running for certain freight trains; this is not an exception-free rule for every service.', sources: ['trafikverketDirection', 'trafikverketMalmoException'] },
+        { country: 'Spain', finding: 'Line-dependent: national rules explicitly describe some lines as right-running and others as left-running. ADIF describes right-running as the general principle for BAB.', scope: 'No single direction is assigned to the whole country. Check the rules and operating information for the route concerned.', sources: ['adifDirection', 'spainRailRegulation'] },
+        { country: 'Croatia', finding: 'A regular right-hand track is documented on specific double-track sections equipped for bidirectional signalling.', scope: 'Applies only to sections listed in the infrastructure manager’s material; it is not presented as a nationwide default.', sources: ['hzinfraDirection'] },
+        { country: 'Germany', finding: 'Under DB InfraGO rules, the usual direction on double-track open lines is right-hand running.', scope: 'This describes DB InfraGO rules for double-track open lines. At station approaches, track layout can place the regular track on the left.', sources: ['dbInfraGoDirection'] }
+      ],
       sourcesLabel: 'Sources',
       sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
     },
@@ -308,6 +337,17 @@
       paris: 'パリではメトロは右側、RER Aは左側を走ります。同じ都市でも、地下鉄と近郊鉄道では異なる運行方式が使われることがあります。',
       advice: '旅行中は国ごとの左右一覧を覚えるより、乗車券や駅の表示で列車番号・行先・ホームを確認してください。幹線鉄道の方向から都市のメトロの方向を推測しないようにしましょう。',
       history: '英国の建設会社は初期のパリ〜ルーアン鉄道工事に参加し、ベルギーの初期鉄道計画者も英国を訪れて鉄道建設を調査しました。ただし、こうした事例だけで欧州大陸全体の走行方向を単一の英国式標準で説明することはできません。',
+      tableTitle: '公式資料で確認できる国別の例',
+      tableIntro: '完全な国別一覧ではありません。各行は引用した公式資料が明示する鉄道網・区間に限定し、確認できた例外や路線ごとの差も記載しています。根拠を確認できない国は推測で補わず、道路の通行方向から鉄道の方向を推定していません。',
+      tableHeaders: ['国', '確認できた走行方向', '資料の適用範囲・注意点', '公式資料'],
+      tableRows: [
+        { country: 'イタリア', finding: '双方向運転設備のない複線区間では、進行方向に向かって左側の線路を通常線（binario legale）と定義。', scope: 'RFIの規程にある条件に限定されます。双方向設備のある区間や運行障害時には反対側の線路を使うことがあります。', sources: ['rfiDirection'] },
+        { country: 'ベルギー', finding: 'Infrabelは、ベルギーの鉄道網では通常、進行方向に向かって左側を走ると説明しています。', scope: 'Infrabel自身が例外の存在も明記しています。個別区間・列車の運行は現地の案内を確認してください。', sources: ['infrabelDirection'] },
+        { country: 'スウェーデン', finding: 'Trafikverketはスウェーデンの鉄道網を左側通行と明記しています。', scope: 'Malmö〜Lundの運行計画には一部貨物列車の右側通行が記録されています。全列車に例外なく当てはまる規則とはしません。', sources: ['trafikverketDirection', 'trafikverketMalmoException'] },
+        { country: 'スペイン', finding: '路線により異なります。国家規則は右側通行の路線と左側通行の路線の両方を明記し、ADIF資料はBABの一般原則として右側通行を説明しています。', scope: '国全体に一つの方向を当てはめません。利用する路線の規則・運行案内を確認してください。', sources: ['adifDirection', 'spainRailRegulation'] },
+        { country: 'クロアチア', finding: '右側の正規線路は、双方向信号設備のある特定の複線区間について確認できます。', scope: 'インフラ管理者の資料に列挙された区間に限られ、全国の基本方向とはしていません。', sources: ['hzinfraDirection'] },
+        { country: 'ドイツ', finding: 'DB InfraGOの規程では、複線の本線区間で通常は右側を走行します。', scope: 'DB InfraGO規程の複線本線に関する説明です。駅への進入部では線路配置により正規線路が左側の場合があります。', sources: ['dbInfraGoDirection'] }
+      ],
       sourcesLabel: '出典',
       sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
     },
@@ -321,6 +361,17 @@
       paris: '在巴黎，地铁靠右行驶，而RER A靠左行驶。即使在同一城市，地铁和区域铁路也可能采用不同的运行系统。',
       advice: '出行时，与其记住各国统一的左右规则，不如核对车票和车站显示屏上的车次、目的地与站台。不要根据干线铁路的方向推断城市地铁的方向。',
       history: '英国承包商参与了早期巴黎—鲁昂铁路的建设，早期比利时铁路规划者也曾赴英国考察铁路建设。但这些实例不足以证明整个欧洲大陆的铁路行驶方向都源自一套统一的英国标准。',
+      tableTitle: '官方资料可核实的国家示例',
+      tableIntro: '这不是完整的国家列表。每一行仅限于所引官方资料明确说明的铁路网络或区间，并注明已确认的例外或线路差异。没有明确依据的国家不作方向推断，也不根据道路通行方向推断铁路方向。',
+      tableHeaders: ['国家', '已核实的行驶方向', '资料适用范围与注意事项', '官方来源'],
+      tableRows: [
+        { country: '意大利', finding: '在没有双向运行设备的复线区间，按列车行进方向看左侧股道为正线（binario legale）。', scope: '仅适用于RFI文件所述条件。设有双向设备的区间或发生运营中断时，也可能使用另一股道。', sources: ['rfiDirection'] },
+        { country: '比利时', finding: 'Infrabel称，比利时铁路网通常按行进方向靠左运行。', scope: 'Infrabel也说明存在例外。具体区间或列车请以现场运营信息为准。', sources: ['infrabelDirection'] },
+        { country: '瑞典', finding: 'Trafikverket明确说明瑞典铁路网为左侧行驶。', scope: 'Malmö–Lund运营计划记录了部分货运列车靠右运行的情况，因此不能视为所有列车都无例外适用的规则。', sources: ['trafikverketDirection', 'trafikverketMalmoException'] },
+        { country: '西班牙', finding: '线路各异：国家规章明确指出一些线路靠右运行，另一些线路靠左运行；ADIF资料将BAB的一般原则描述为靠右运行。', scope: '不为全国指定单一方向。应查看所乘线路的规章与运营信息。', sources: ['adifDirection', 'spainRailRegulation'] },
+        { country: '克罗地亚', finding: '在配有双向信号设备的特定复线区间，可确认右侧股道为正线。', scope: '仅适用于基础设施管理方资料列出的区间，不推广为全国默认方向。', sources: ['hzinfraDirection'] },
+        { country: '德国', finding: '按DB InfraGO规章，复线正线区间通常靠右运行。', scope: '仅说明DB InfraGO规章中关于复线正线的规则。车站接近区可能因轨道布局而以左侧股道为正线。', sources: ['dbInfraGoDirection'] }
+      ],
       sourcesLabel: '资料来源',
       sources: ['rfiDirection', 'ratpDirection', 'brasseyHistory', 'belgiumRailHistory']
     }
@@ -351,6 +402,20 @@
         <p class="eif-kicker">${escapeHtml(copy.sourcesLabel)}</p>
         <div class="eif-sources">${sourceLinks(card.sources, locale)}</div>
       </article>`).join('');
+    const countryRows = direction.tableRows.map((row) => `
+      <tr>
+        <th scope="row" data-label="${escapeHtml(direction.tableHeaders[0])}">${escapeHtml(row.country)}</th>
+        <td data-label="${escapeHtml(direction.tableHeaders[1])}">${escapeHtml(row.finding)}</td>
+        <td data-label="${escapeHtml(direction.tableHeaders[2])}">${escapeHtml(row.scope)}</td>
+        <td data-label="${escapeHtml(direction.tableHeaders[3])}"><div class="eif-sources eif-country-sources">${sourceLinks(row.sources, locale)}</div></td>
+      </tr>`).join('');
+    const countryTable = `
+      <div class="eif-country-table-wrap">
+        <table class="eif-country-table" aria-describedby="eif-country-table-intro">
+          <thead><tr>${direction.tableHeaders.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join('')}</tr></thead>
+          <tbody>${countryRows}</tbody>
+        </table>
+      </div>`;
     mount.innerHTML = `
       <section class="eif-guide" aria-labelledby="eif-title">
         <p class="eif-kicker">${escapeHtml(copy.kicker)}</p>
@@ -371,6 +436,11 @@
             <article class="eif-direction-card"><h4>${escapeHtml(direction.italyTitle)}</h4><p>${escapeHtml(direction.italy)}</p></article>
             <article class="eif-direction-card"><h4>${escapeHtml(direction.parisTitle)}</h4><p>${escapeHtml(direction.paris)}</p></article>
           </div>
+          <section class="eif-country-table-section" aria-labelledby="eif-country-table-title">
+            <h4 class="eif-country-table-title" id="eif-country-table-title">${escapeHtml(direction.tableTitle)}</h4>
+            <p class="eif-country-table-intro" id="eif-country-table-intro">${escapeHtml(direction.tableIntro)}</p>
+            ${countryTable}
+          </section>
           <aside class="eif-direction-note"><strong>${escapeHtml(locale === 'ko' ? '여행자 팁' : locale === 'ja' ? '旅行のヒント' : locale === 'zh' ? '出行提示' : 'Travel tip')}</strong><p>${escapeHtml(direction.advice)}</p></aside>
           <p class="eif-direction-history">${escapeHtml(direction.history)}</p>
           <p class="eif-kicker">${escapeHtml(direction.sourcesLabel)}</p>
