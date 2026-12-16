@@ -4425,6 +4425,7 @@ function switchLanguage(lang, btn) {
   if (btnChat) { btnChat.title = vt.chat; btnChat.setAttribute('aria-label', vt.chat); }
   if (btnSend) { btnSend.title = vt.send; btnSend.setAttribute('aria-label', vt.send); }
   if (typeof window.renderEuropeCountryNightlifeGuide === 'function') window.renderEuropeCountryNightlifeGuide(lang);
+  if (typeof window.renderEuropeOttTourismGuide === 'function') window.renderEuropeOttTourismGuide(lang);
 }
 
 if (typeof window !== 'undefined') { window.switchLanguage = switchLanguage; }
@@ -4729,6 +4730,10 @@ function handleLocalChat(query) {
   if (((asksMichelin && hasMichelinItalianCity) || hasNewItalianRestaurantName) && typeof window.buildItalyFoodChatReply === 'function') {
     return window.buildItalyFoodChatReply(lang, rawQ, null);
   }
+  const ottTourismResponse = typeof window.buildEuropeOttTourismChatResponse === 'function'
+    ? window.buildEuropeOttTourismChatResponse(rawQ, lang)
+    : null;
+  if (ottTourismResponse) return ottTourismResponse;
   const countryGuideResponse = typeof window.buildEuropeCountryGuideChatResponse === 'function'
     ? window.buildEuropeCountryGuideChatResponse(rawQ, lang)
     : null;

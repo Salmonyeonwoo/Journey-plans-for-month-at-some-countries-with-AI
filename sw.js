@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261203_rail_direction_v2)
+// SlowTravel Mobile Offline Service Worker (v20261216_ott_v2)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261203_rail_direction_v2';
+const CACHE_NAME = 'slowtravel-offline-v20261216_ott_v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -94,6 +94,9 @@ const PRECACHE_ASSETS = [
   './css/tuscany-field-guide.css',
   './js/tuscany-field-guide-data.js',
   './js/tuscany-field-guide.js',
+  './css/europe-ott-tourism-guide.css',
+  './js/europe-ott-tourism-data.js',
+  './js/europe-ott-tourism-guide.js',
   './css/florence-nov27-plan.css',
   './css/florence-street-art-safety.css',
   './css/florence-guide-library.css',

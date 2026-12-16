@@ -1,0 +1,512 @@
+/* Europe OTT & Set-Jetting Tourism Guide Styles (Scoped · 6-Section TOC Edition) */
+.eott-shell {
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 1.5rem auto 2rem;
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid #d9d2c4;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fffdf8 0%, #f6f2e8 100%);
+  color: #24312c;
+  box-shadow: 0 8px 26px rgba(27, 67, 50, 0.08);
+  scroll-margin-top: 110px;
+}
+.eott-shell * { box-sizing: border-box; }
+.eott-header {
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2dacb;
+}
+.eott-kicker {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f5c47;
+}
+.eott-header h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  line-height: 1.3;
+  color: #163d32;
+}
+.eott-intro {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #42534d;
+}
+.eott-asof {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #edf5f1;
+  border: 1px solid #c6dfd3;
+  color: #1f5342;
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Interactive 6-Section Table of Contents Grid */
+.eott-toc-box {
+  margin: 16px 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dfd7c7;
+}
+.eott-toc-title {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 850;
+  color: #1b4332;
+  letter-spacing: 0.01em;
+}
+.eott-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.eott-toc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2dacb;
+  background: #fbf9f4;
+  color: #253630;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.eott-toc-item:hover {
+  background: #eef6f2;
+  border-color: #84b4a0;
+}
+.eott-toc-item[aria-selected="true"] {
+  background: #1b4332;
+  border-color: #1b4332;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+}
+.eott-toc-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e3f0ea;
+  color: #1b4332;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+.eott-toc-item[aria-selected="true"] .eott-toc-num {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+.eott-toc-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eott-toc-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #2d6a4f;
+}
+.eott-toc-item[aria-selected="true"] .eott-toc-badge {
+  color: #b7e4c7;
+}
+.eott-toc-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.32;
+}
+.eott-toc-sub {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #5b6a64;
+}
+.eott-toc-item[aria-selected="true"] .eott-toc-sub {
+  color: #d8f3dc;
+}
+.eott-toc-item:focus-visible,
+.eott-subchip:focus-visible,
+.eott-jump-btn:focus-visible,
+.eott-nav-btn:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* Sub-filter chips for 5 Dramas Before/After */
+.eott-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 16px;
+}
+.eott-subchip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5ccba;
+  background: #faf7f0;
+  color: #364741;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.eott-subchip:hover {
+  background: #edf6f1;
+  border-color: #7eb29d;
+}
+.eott-subchip[aria-pressed="true"] {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+  color: #ffffff;
+}
+.eott-drama-block {
+  margin: 16px 0 20px;
+  padding-top: 14px;
+  border-top: 1px dashed #dfd7c8;
+}
+.eott-drama-block:first-of-type {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
+.eott-drama-block h5 {
+  margin: 0 0 6px !important;
+  font-size: 1.02rem !important;
+  color: #163d32 !important;
+}
+.eott-drama-intro {
+  margin: 0 0 10px;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #465750;
+}
+
+.eott-panel {
+  background: #ffffff;
+  border: 1px solid #e5dfd2;
+  border-radius: 14px;
+  padding: clamp(15px, 2.3vw, 24px);
+}
+.eott-panel h4 {
+  margin: 0 0 10px;
+  font-size: 1.14rem;
+  line-height: 1.38;
+  color: #163d32;
+}
+.eott-panel h5 {
+  margin: 20px 0 10px;
+  font-size: 0.99rem;
+  line-height: 1.4;
+  color: #214e3f;
+}
+.eott-lead {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #33423d;
+}
+.eott-verdict {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #7c2d12;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.eott-verdict strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+}
+.eott-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.eott-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e4ddd0;
+  background: #fcfaf5;
+}
+.eott-card-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f3ee;
+  color: #1b4332;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.eott-card-title {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1d352c;
+  line-height: 1.4;
+}
+.eott-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: #3e4e48;
+}
+.eott-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.eott-kpi {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f2f8f5;
+  border: 1px solid #cce3d8;
+}
+.eott-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #2f604e;
+}
+.eott-kpi-val {
+  margin: 4px 0 6px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #12372a;
+}
+.eott-kpi-note {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #42554e;
+}
+.eott-list {
+  margin: 8px 0 14px;
+  padding-left: 1.25rem;
+}
+.eott-list li {
+  margin: 7px 0;
+  font-size: 0.91rem;
+  line-height: 1.65;
+  color: #2f3e39;
+}
+.eott-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 10px 0 16px;
+  border: 1px solid #dfd8ca;
+  border-radius: 12px;
+}
+.eott-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+.eott-table th {
+  background: #1b4332;
+  color: #ffffff;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+.eott-table td {
+  padding: 10px 12px;
+  border-top: 1px solid #e7e1d4;
+  vertical-align: top;
+  white-space: pre-line;
+  color: #2c3a35;
+}
+.eott-table tbody tr:nth-child(even) td {
+  background: #faf8f3;
+}
+.eott-callout {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f0f7f4;
+  border-left: 4px solid #2d6a4f;
+  color: #213c32;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.eott-callout strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #143a2c;
+}
+.eott-panel-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e7e0d2;
+}
+.eott-nav-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #cfd8d3;
+  background: #f5faf7;
+  color: #1b4332;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.eott-nav-btn:hover {
+  background: #e4f2eb;
+}
+.eott-summary-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f8f5ec;
+  border: 1px dashed #c8baa0;
+}
+.eott-summary-box h5 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: #5c3d22;
+}
+.eott-summary-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.eott-summary-box li {
+  margin: 6px 0;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #3f3830;
+}
+
+/* Italy Page Dedicated OTT Panel */
+.eott-italy-panel {
+  margin: 22px 0 8px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: 16px;
+  border: 1px solid #d9cbb6;
+  background: linear-gradient(145deg, #fffdf9, #f7f1e5);
+  color: #2b2925;
+  box-shadow: 0 6px 20px rgba(54, 39, 20, 0.06);
+}
+.eott-italy-panel-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff3e0;
+  border: 1px solid #f2c088;
+  color: #8c4212;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.eott-italy-panel h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.12rem, 2.4vw, 1.42rem);
+  color: #392c20;
+}
+.eott-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.eott-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid #1b4332;
+  background: #1b4332;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.eott-jump-btn.secondary {
+  background: #fffaf2;
+  color: #5c3d22;
+  border-color: #c9a87b;
+}
+.eott-jump-btn:hover {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+.eott-jump-btn.secondary:hover {
+  background: #f5e7d3;
+  color: #392c20;
+}
+
+/* Embedded Country Card inside 51-Country Directory */
+.eott-country-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #cde0d6;
+  background: linear-gradient(135deg, #f5fbf8 0%, #fbf9f3 100%);
+}
+.eott-country-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #1b4332;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.eott-country-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  color: #163d32;
+  line-height: 1.4;
+}
+.eott-country-card p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: #2f3e39;
+}
+.eott-country-card .eott-jump-btn {
+  margin-top: 4px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .eott-toc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .eott-toc-grid,
+  .eott-card-grid,
+  .eott-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -25,6 +25,9 @@
       secSpainGuide: '스페인 지역 루트 · 명소 안내', secRondaSetenil: '론다·세테닐 역사·건축 안내', secHotels: '확정 숙소 요약',
       secEuropeTaxi: '유럽 택시 앱 · 호출 팁', secFlamenco: '플라멩코 공연 가이드',
       secFares: '유럽 도시 간 기차·장거리버스 요금 비교',
+      secEuropeOtt: '유럽 OTT·드라마 성지순례 & 관광 경제 (목차 01~06)',
+      secEuropeOttFood: '5대 드라마 유럽 명소·거리·실제 맛집 (전후 비교)',
+      secEuropeOttVisa: '유럽 내 중국인 체류·워홀 협정 팩트체크',
       secActivities: '활동 · 스파 가이드', sectionsNote: '이 페이지에는 여러 보충 가이드가 함께 실려 있습니다. 아래 섹션 바로가기를 이용하면 원하는 자료로 곧바로 이동할 수 있습니다.'
     },
     en: {
@@ -44,6 +47,9 @@
       secSpainGuide: 'Spain regional routes & highlights', secRondaSetenil: 'Ronda & Setenil · history and architecture', secHotels: 'Confirmed-stay summary',
       secEuropeTaxi: 'European taxi apps & booking tips', secFlamenco: 'Flamenco show guide',
       secFares: 'European intercity train & coach fares',
+      secEuropeOtt: 'Europe OTT, 5-drama routes & tourism economics (01–06)',
+      secEuropeOttFood: '5 dramas before & after · European spots & real eateries',
+      secEuropeOttVisa: 'Chinese European residency & WHV fact-check',
       secActivities: 'Activities & spa guide', sectionsNote: 'This page brings together several supplementary guides. Use a section shortcut below to jump straight to the material you need.'
     },
     ja: {
@@ -63,6 +69,9 @@
       secSpainGuide: 'スペイン各地域のルート・見どころ', secRondaSetenil: 'ロンダ＆セテニルの歴史・建築', secHotels: '確定した宿泊先の概要',
       secEuropeTaxi: '欧州のタクシーアプリ・利用のヒント', secFlamenco: 'フラメンコ公演ガイド',
       secFares: 'ヨーロッパ都市間の鉄道・長距離バス運賃',
+      secEuropeOtt: '欧州OTT・5大ドラマ聖地＆観光経済（目次01〜06）',
+      secEuropeOttFood: '5大ドラマ欧州名所・通り・実在グルメ（配信前後比較）',
+      secEuropeOttVisa: '中国人の欧州滞在・ワーホリ協定ファクトチェック',
       secActivities: 'アクティビティ・スパガイド', sectionsNote: 'このページには複数の補足ガイドがあります。下のセクションショートカットから目的の情報へ直接移動できます。'
     },
     zh: {
@@ -82,6 +91,9 @@
       secSpainGuide: '西班牙分区路线与景点', secRondaSetenil: '龙达与塞特尼尔历史和建筑指南', secHotels: '已确认住宿汇总',
       secEuropeTaxi: '欧洲打车应用与使用提示', secFlamenco: '弗拉门戈演出指南',
       secFares: '欧洲城市间火车与长途巴士票价',
+      secEuropeOtt: '欧洲OTT五大热剧取景地与旅游经济（目录01—06）',
+      secEuropeOttFood: '五大剧集欧洲名胜·街巷·真实餐厅（前后对比）',
+      secEuropeOttVisa: '中国年轻人旅欧身份与打工度假协议核查',
       secActivities: '活动与水疗指南', sectionsNote: '此页面汇集了多个补充指南。使用下方的分区快捷入口，可直接前往所需内容。'
     }
   };
@@ -92,12 +104,14 @@
     { key: 'groupOverview', icon: '✦', pages: ['chapter-overview:0', 'chapter-overview:1', 'chapter-overview:2'], sections: [{ route: 'chapter-planner:0', target: 'summary-hotels', key: 'secHotels', icon: '🏨' }] },
     { key: 'groupItinerary', icon: '⌁', pages: ['chapter-planner:0', 'chapter-planner:1', 'chapter-planner:2', 'chapter-planner:3'], sections: [] },
     { key: 'groupDestinations', icon: '⌖', pages: ['chapter-guide:0', 'chapter-guide:1', 'chapter-guide:2', 'chapter-guide:3', 'chapter-guide:4'], sections: [
+      { route: 'chapter-guide:3', target: 'europe-ott-tourism-guide', key: 'secEuropeOtt', icon: '🎬' },
       { route: 'chapter-guide:1', target: 'granada-malaga-general-guide', key: 'secSpainGuide', icon: '🇪🇸' },
       { route: 'chapter-guide:1', target: 'ronda-setenil-history-guide', key: 'secRondaSetenil', icon: '🏞️' },
       { route: 'chapter-practical:0', target: 'curated-family-places', key: 'secCurated', icon: '💖' },
       { route: 'chapter-practical:0', target: 'practical-city-candidates', key: 'secCandidates', icon: '📍' }
     ] },
     { key: 'groupFood', icon: '◉', pages: ['chapter-practical:0'], sections: [
+      { route: 'chapter-guide:3', target: 'europe-ott-tourism-guide', key: 'secEuropeOttFood', icon: '🍽️', activate: activateEuropeOttFoodTab },
       { route: 'chapter-practical:0', target: 'practical-master-gourmet', key: 'secMasterFood', icon: '🥘' },
       { route: 'chapter-practical:0', target: 'spanish-market-food-guide', key: 'secMarkets', icon: '🥕' },
       { route: 'chapter-practical:0', target: 'barcelona-dining-guide-mount', key: 'secBarcelonaDining', icon: '🍽️' },
@@ -111,7 +125,8 @@
     { key: 'groupEssentials', icon: '➜', pages: ['chapter-practical:1', 'chapter-practical:2', 'chapter-practical:3', 'chapter-practical:4'], sections: [
       // The Europe transport guide is generated in a hidden subtab; its shortcut first activates that subtab.
       { route: 'chapter-practical:2', target: 'europeTaxiAppGuide', key: 'secEuropeTaxi', icon: '🚕', activate: activateEuropeTaxiTab },
-      { route: 'chapter-practical:2', target: 'europe-intercity-fares-guide', key: 'secFares', icon: '🎟️' }
+      { route: 'chapter-practical:2', target: 'europe-intercity-fares-guide', key: 'secFares', icon: '🎟️' },
+      { route: 'chapter-guide:3', target: 'europe-ott-tourism-guide', key: 'secEuropeOttVisa', icon: '🛂', activate: activateEuropeOttVisaTab }
     ] },
     { key: 'groupTools', icon: '▤', pages: ['chapter-practical:6', 'chapter-festivals:3', 'chapter-guide:4'], sections: [] }
   ];
@@ -165,6 +180,12 @@
   }
   function activateEuropeTaxiTab() {
     if (typeof window.switchTransitHotelSubTab === 'function') window.switchTransitHotelSubTab('europe');
+  }
+  function activateEuropeOttFoodTab() {
+    if (typeof window.openEuropeOttTourismGuide === 'function') window.openEuropeOttTourismGuide('beforeAfter', 'all');
+  }
+  function activateEuropeOttVisaTab() {
+    if (typeof window.openEuropeOttTourismGuide === 'function') window.openEuropeOttTourismGuide('visa', 'all');
   }
   function jumpTo(route, section) {
     const { chapter, page } = routeParts(route);

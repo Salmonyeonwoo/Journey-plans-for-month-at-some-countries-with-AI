@@ -231,7 +231,9 @@
     const items = countryItems(country).filter(item => state.category === 'all' || item.category === state.category);
     if (!state.query) return items.length > 0;
     const q = normalize(state.query);
-    const countryText = normalize([country.country_id, ...Object.values(country.country_name || {}), ...Object.values(country.featured_city || {}), ...(country.aliases || [])].join(' '));
+    const ottSpec = root.EUROPE_OTT_TOURISM_DATA && root.EUROPE_OTT_TOURISM_DATA.countryCards && root.EUROPE_OTT_TOURISM_DATA.countryCards[country.country_id];
+    const ottText = ottSpec ? normalize([ottSpec.keywords, ottSpec.ko && ottSpec.ko.title, ottSpec.en && ottSpec.en.title, ottSpec.ja && ottSpec.ja.title, ottSpec.zh && ottSpec.zh.title].filter(Boolean).join(' ')) : '';
+    const countryText = normalize([country.country_id, ...Object.values(country.country_name || {}), ...Object.values(country.featured_city || {}), ...(country.aliases || []), ottText].join(' '));
     const ignored = new Set(['night', 'nights', 'view', 'views', 'food', 'restaurant', 'restaurants', 'dining', 'recommend', 'recommendations', 'best', 'top', '야경', '전망', '명소', '맛집', '음식', '식당', '추천', '夜景', '展望', '名所', '料理', 'グルメ', 'おすすめ', '夜晚', '景点', '美食', '餐厅', '推荐']);
     const terms = q.split(' ').filter(term => term && !ignored.has(term));
     const includesTerms = value => terms.length > 0 && terms.every(term => value.includes(term));
