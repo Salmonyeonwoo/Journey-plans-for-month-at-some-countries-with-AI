@@ -1,8 +1,8 @@
 /* Europe OTT & Set-Jetting Tourism Guide Renderer & List Integrator (KO / EN / JA / ZH)
- * 6-Section Interactive Table of Contents (01–06) integrating into:
+ * 6-Section Interactive Table of Contents (01–06) with verified local spot photos & official/map links:
  * 1) Chapter 3 Page 3 (Surrounding Europe Highlights) - full 6-section master guide
- * 2) Chapter 3 Page 0 (Italy City & Tuscany Field Guide) - Italy 4 routes & before/after panel
- * 3) Chapter 4 Page 2 (51-Country Europe Directory) - country-matched OTT & eatery notes (FR/IT/DE/FI/CZ/UK/CH)
+ * 2) Chapter 3 Page 0 (Italy City & Tuscany Field Guide) - Italy 4 routes with photos & links
+ * 3) Chapter 4 Page 2 (51-Country Europe Directory) - country-matched OTT notes, thumbnails & links
  * 4) Chapter 1 Page 0 (Home Quick Access) - direct shortcut chip
  * 5) Built-in AI Travel Mate Chatbot - localized Q&A responses across all 5 dramas + visa + economics
  */
@@ -25,6 +25,68 @@
     });
   }
 
+  function mediaLabels(lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    return (M && M.labels && (M.labels[lang] || M.labels.ko)) || {
+      map: '📍 Google Maps', before: 'Before', after: 'After', photoSource: 'Photo', galleryTitle: '📸 Spots & Links'
+    };
+  }
+
+  function spotMedia(spotId) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    return (M && M.spots && M.spots[spotId]) || null;
+  }
+
+  function figureHtml(spot, lang) {
+    if (!spot || !spot.image) return '';
+    var lbl = mediaLabels(lang);
+    var altText = (spot.alt && (spot.alt[lang] || spot.alt.ko)) || '';
+    var credit = spot.credit;
+    var creditLine = '';
+    if (credit) {
+      var info = esc(credit.artist) + ' · ' + esc(credit.license);
+      creditLine = '<figcaption class="eott-spot-credit">' + esc(lbl.photoSource) + ': ' +
+        (credit.url ? '<a href="' + esc(credit.url) + '" target="_blank" rel="noopener noreferrer">' + info + ' ↗</a>' : info) +
+        '</figcaption>';
+    }
+    return '<figure class="eott-spot-figure">' +
+      '<img src="' + esc(spot.image) + '" alt="' + esc(altText) + '" loading="lazy" decoding="async">' +
+      creditLine +
+      '</figure>';
+  }
+
+  function linksHtml(spot, lang) {
+    if (!spot) return '';
+    var lbl = mediaLabels(lang);
+    var pills = [];
+    if (spot.mapUrl) {
+      pills.push('<a class="eott-link-pill map" href="' + esc(spot.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lbl.map) + ' ↗</a>');
+    }
+    (spot.links || []).forEach(function (lk) {
+      var label = (lk.label && (lk.label[lang] || lk.label.ko)) || 'Link';
+      pills.push('<a class="eott-link-pill" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(label) + ' ↗</a>');
+    });
+    return pills.length ? '<div class="eott-links-row">' + pills.join('') + '</div>' : '';
+  }
+
+  function spotGalleryHtml(spotIds, lang, compact) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    if (!M || !Array.isArray(spotIds) || !spotIds.length) return '';
+    var cards = spotIds.map(function (id) {
+      var spot = spotMedia(id);
+      if (!spot) return '';
+      var title = (spot.alt && (spot.alt[lang] || spot.alt.ko)) || id;
+      return '<article class="eott-spot-card">' +
+        figureHtml(spot, lang) +
+        '<div class="eott-spot-body">' +
+          '<h6 class="eott-spot-title">' + esc(title) + '</h6>' +
+          linksHtml(spot, lang) +
+        '</div>' +
+      '</article>';
+    }).filter(Boolean).join('');
+    return cards ? '<div class="eott-spot-grid' + (compact ? ' compact-3' : '') + '">' + cards + '</div>' : '';
+  }
+
   function tableHtml(headers, rows) {
     return '<div class="eott-table-wrap"><table class="eott-table"><thead><tr>' +
       headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
@@ -37,10 +99,58 @@
       '</tbody></table></div>';
   }
 
+  function renderDramaCards(drama, lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    var lbl = mediaLabels(lang);
+    var ids = (M && M.dramaSpotIds && M.dramaSpotIds[drama.id]) || [];
+    return '<div class="eott-spot-grid">' +
+      drama.rows.map(function (row, idx) {
+        var spot = spotMedia(ids[idx]);
+        return '<article class="eott-spot-card">' +
+          figureHtml(spot, lang) +
+          '<div class="eott-spot-body">' +
+            '<h6 class="eott-spot-title">' + esc(row[0]) + '</h6>' +
+            '<div class="eott-ba-stack">' +
+              '<div class="eott-ba-row before"><span class="eott-ba-tag">' + esc(lbl.before) + '</span>' + esc(row[1]) + '</div>' +
+              '<div class="eott-ba-row after"><span class="eott-ba-tag">' + esc(lbl.after) + '</span>' + esc(row[2]) + '</div>' +
+            '</div>' +
+            linksHtml(spot, lang) +
+          '</div>' +
+        '</article>';
+      }).join('') +
+      '</div>';
+  }
+
+  function renderItalyRouteCards(routes, lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    var ids = (M && M.italyRouteSpotIds) || [];
+    return '<div class="eott-card-grid">' +
+      routes.map(function (r, idx) {
+        var spot = spotMedia(ids[idx]);
+        if (spot) {
+          return '<article class="eott-card has-photo">' +
+            figureHtml(spot, lang) +
+            '<div class="eott-card-inner">' +
+              '<span class="eott-card-badge">' + esc(r.region) + '</span>' +
+              '<h6 class="eott-card-title">' + esc(r.title) + '</h6>' +
+              '<p>' + esc(r.desc) + '</p>' +
+              linksHtml(spot, lang) +
+            '</div>' +
+          '</article>';
+        }
+        return '<article class="eott-card">' +
+          '<span class="eott-card-badge">' + esc(r.region) + '</span>' +
+          '<h6 class="eott-card-title">' + esc(r.title) + '</h6>' +
+          '<p>' + esc(r.desc) + '</p></article>';
+      }).join('') +
+      '</div>';
+  }
+
   function renderTabPanel(tabKey, lang) {
     var D = root.EUROPE_OTT_TOURISM_DATA;
     if (!D) return '';
     var ui = D.ui[lang] || D.ui.ko;
+    var lbl = mediaLabels(lang);
 
     if (tabKey === 'beforeAfter') {
       var ba = D.beforeAfter[lang] || D.beforeAfter.ko;
@@ -61,7 +171,7 @@
           return '<section class="eott-drama-block" data-drama-id="' + esc(d.id) + '">' +
             '<h5>' + esc(d.title) + '</h5>' +
             '<p class="eott-drama-intro">' + esc(d.intro) + '</p>' +
-            tableHtml(ba.tableHeaders, d.rows) +
+            renderDramaCards(d, lang) +
             '</section>';
         }).join('') +
         '<div class="eott-callout"><strong>' + esc(ba.takeawayTitle) + '</strong>' + esc(ba.takeaway) + '</div>';
@@ -72,14 +182,7 @@
       return '<h4>' + esc(it.heading) + '</h4>' +
         '<p class="eott-lead">' + esc(it.lead) + '</p>' +
         '<h5>' + esc(it.routesTitle) + '</h5>' +
-        '<div class="eott-card-grid">' +
-        it.routes.map(function (r) {
-          return '<article class="eott-card">' +
-            '<span class="eott-card-badge">' + esc(r.region) + '</span>' +
-            '<h6 class="eott-card-title">' + esc(r.title) + '</h6>' +
-            '<p>' + esc(r.desc) + '</p></article>';
-        }).join('') +
-        '</div>' +
+        renderItalyRouteCards(it.routes, lang) +
         '<div class="eott-callout"><strong>' + esc(it.dmoTitle) + '</strong>' + esc(it.dmoDesc) + '</div>';
     }
 
@@ -103,7 +206,9 @@
         '<h5>' + esc(fi.spotsTitle) + '</h5>' +
         '<ul class="eott-list">' +
         fi.spots.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
-        '</ul>';
+        '</ul>' +
+        '<h5>' + esc(lbl.galleryTitle) + '</h5>' +
+        spotGalleryHtml(['finland-cafe-engel', 'finland-messenius', 'finland-bar-chaplin'], lang, true);
     }
 
     if (tabKey === 'germany') {
@@ -111,6 +216,8 @@
       return '<h4>' + esc(de.heading) + '</h4>' +
         '<div class="eott-verdict">' + esc(de.verdict) + '</div>' +
         tableHtml(de.tableHeaders, de.rows) +
+        '<h5>' + esc(lbl.galleryTitle) + '</h5>' +
+        spotGalleryHtml(['germany-sanssouci', 'germany-frankfurt', 'germany-berlin-qot', 'germany-spree', 'germany-berlin-dom', 'czech-prague'], lang, true) +
         '<h5>' + esc(de.impactTitle) + '</h5>' +
         '<ul class="eott-list">' +
         de.impacts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') +
@@ -250,12 +357,7 @@
       '<span class="eott-italy-panel-badge">' + esc(ui.italyPanelBadge) + '</span>' +
       '<h3>' + esc(it.heading) + '</h3>' +
       '<p class="eott-lead">' + esc(it.lead) + '</p>' +
-      '<div class="eott-card-grid">' +
-      it.routes.map(function (r) {
-        return '<article class="eott-card"><span class="eott-card-badge">' + esc(r.region) + '</span>' +
-          '<h6 class="eott-card-title">' + esc(r.title) + '</h6><p>' + esc(r.desc) + '</p></article>';
-      }).join('') +
-      '</div>' +
+      renderItalyRouteCards(it.routes, lang) +
       '<div class="eott-callout"><strong>' + esc(it.dmoTitle) + '</strong>' + esc(it.dmoDesc) + '</div>' +
       '<p style="margin:10px 0 0;font-size:0.78rem;color:#665e53;">' + esc(asOf) + '</p>' +
       '<div class="eott-btn-row">' +
@@ -269,6 +371,24 @@
       });
     });
     return true;
+  }
+
+  function countryThumbStripHtml(countryId, lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    var ids = (M && M.countrySpotIds && M.countrySpotIds[countryId]) || [];
+    if (!ids.length) return '';
+    return '<div class="eott-thumb-strip">' +
+      ids.map(function (id) {
+        var spot = spotMedia(id);
+        if (!spot) return '';
+        var alt = (spot.alt && (spot.alt[lang] || spot.alt.ko)) || id;
+        var href = spot.mapUrl || (spot.links && spot.links[0] && spot.links[0].url) || '#';
+        return '<a class="eott-thumb-item" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+          '<img src="' + esc(spot.image) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' +
+          '<span class="eott-thumb-cap">📍 ' + esc(alt) + ' ↗</span>' +
+        '</a>';
+      }).filter(Boolean).join('') +
+      '</div>';
   }
 
   function injectCountryCards(langValue) {
@@ -294,6 +414,7 @@
         '<span class="eott-country-badge">' + esc(ui.countryCardBadge) + '</span>' +
         '<h4>' + esc(copy.title) + '</h4>' +
         '<p>' + esc(copy.body) + '</p>' +
+        countryThumbStripHtml(countryId, lang) +
         '<button type="button" class="eott-jump-btn" data-eott-open="' + esc(spec.tabKey) + '" data-eott-drama-open="' + esc(spec.dramaFilter || 'all') + '">' + esc(ui.openFullGuide) + '</button>';
       card.querySelector('[data-eott-open]').addEventListener('click', function () {
         openEuropeOttTourismGuide(spec.tabKey, spec.dramaFilter || 'all');

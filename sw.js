@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261216_ott_v2)
+// SlowTravel Mobile Offline Service Worker (v20261216_ott_v3)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261216_ott_v2';
+const CACHE_NAME = 'slowtravel-offline-v20261216_ott_v3';
 
 const PRECACHE_ASSETS = [
   './',
@@ -96,7 +96,24 @@ const PRECACHE_ASSETS = [
   './js/tuscany-field-guide.js',
   './css/europe-ott-tourism-guide.css',
   './js/europe-ott-tourism-data.js',
+  './js/europe-ott-tourism-media.js',
   './js/europe-ott-tourism-guide.js',
+  './img/europe-ott-spots/paris-estrapade.jpg',
+  './img/europe-ott-spots/paris-boulangerie.jpg',
+  './img/europe-ott-spots/paris-terra-nera.jpg',
+  './img/europe-ott-spots/paris-valois.jpg',
+  './img/europe-ott-spots/italy-perugia.jpg',
+  './img/europe-ott-spots/italy-montalcino.jpg',
+  './img/europe-ott-spots/italy-civita.jpg',
+  './img/europe-ott-spots/germany-sanssouci.jpg',
+  './img/europe-ott-spots/germany-frankfurt.jpg',
+  './img/europe-ott-spots/germany-berlin-qot.jpg',
+  './img/europe-ott-spots/finland-cafe-engel.jpg',
+  './img/europe-ott-spots/finland-messenius.jpg',
+  './img/europe-ott-spots/finland-bar-chaplin.jpg',
+  './img/europe-ott-spots/germany-spree.jpg',
+  './img/europe-ott-spots/germany-berlin-dom.jpg',
+  './img/europe-ott-spots/czech-prague.jpg',
   './css/florence-nov27-plan.css',
   './css/florence-street-art-safety.css',
   './css/florence-guide-library.css',
