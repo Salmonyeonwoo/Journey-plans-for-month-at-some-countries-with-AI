@@ -28,8 +28,66 @@
   function mediaLabels(lang) {
     var M = root.EUROPE_OTT_SPOT_MEDIA;
     return (M && M.labels && (M.labels[lang] || M.labels.ko)) || {
-      map: '📍 Google Maps', before: 'Before', after: 'After', photoSource: 'Photo', galleryTitle: '📸 Spots & Links'
+      map: '📍 Google Maps', official: '🔗 Official Site', before: 'Before', after: 'After', photoSource: 'Photo', galleryTitle: '📸 Spots & Links', nearbyTitle: '🔥 Trending Nearby Eateries', nearbyNote: ''
     };
+  }
+
+  function nearbyEateriesHtml(dramaKeys, lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    if (!M || !M.nearbyEateries) return '';
+    var keys = Array.isArray(dramaKeys) ? dramaKeys : [dramaKeys];
+    var list = [];
+    keys.forEach(function (k) {
+      var items = M.nearbyEateries[k];
+      if (Array.isArray(items)) list = list.concat(items);
+    });
+    if (!list.length) return '';
+    var lbl = mediaLabels(lang);
+    return '<div class="eott-nearby-box">' +
+      '<div class="eott-nearby-head">' + esc(lbl.nearbyTitle) + '</div>' +
+      (lbl.nearbyNote ? '<p class="eott-nearby-note">' + esc(lbl.nearbyNote) + '</p>' : '') +
+      '<div class="eott-nearby-grid">' +
+      list.map(function (e) {
+        var area = (e.area && (e.area[lang] || e.area.ko)) || '';
+        var tag = (e.tag && (e.tag[lang] || e.tag.ko)) || '';
+        var desc = (e.desc && (e.desc[lang] || e.desc.ko)) || '';
+        var links = [];
+        if (e.mapUrl) links.push('<a class="eott-link-pill map" href="' + esc(e.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lbl.map) + ' ↗</a>');
+        if (e.officialUrl) links.push('<a class="eott-link-pill" href="' + esc(e.officialUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lbl.official) + ' ↗</a>');
+        return '<article class="eott-eatery-card">' +
+          '<div class="eott-eatery-top">' +
+            '<h6 class="eott-eatery-name">' + esc(e.name) + '</h6>' +
+            (tag ? '<span class="eott-eatery-tag">' + esc(tag) + '</span>' : '') +
+          '</div>' +
+          (area ? '<p class="eott-eatery-area">' + esc(area) + '</p>' : '') +
+          '<p class="eott-eatery-desc">' + esc(desc) + '</p>' +
+          (links.length ? '<div class="eott-links-row">' + links.join('') + '</div>' : '') +
+        '</article>';
+      }).join('') +
+      '</div></div>';
+  }
+
+  function countryNearbyStripHtml(countryId, lang) {
+    var M = root.EUROPE_OTT_SPOT_MEDIA;
+    var groups = (M && M.countryEateryGroups && M.countryEateryGroups[countryId]) || [];
+    if (!groups.length || !M.nearbyEateries) return '';
+    var lbl = mediaLabels(lang);
+    var items = [];
+    groups.forEach(function (g) {
+      var list = M.nearbyEateries[g] || [];
+      if (countryId === 'germany' && g === 'sunshower') items = items.concat(list.slice(0, 2));
+      else if (countryId === 'czechia' && g === 'sunshower') items = items.concat(list.slice(2));
+      else items = items.concat(list);
+    });
+    if (!items.length) return '';
+    return '<div class="eott-country-eatery-strip">' +
+      '<strong>' + esc(lbl.nearbyTitle) + '</strong>' +
+      '<div class="eott-country-eatery-pills">' +
+      items.map(function (e) {
+        var href = e.officialUrl || e.mapUrl || '#';
+        return '<a class="eott-link-pill" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">🍽️ ' + esc(e.name) + ' ↗</a>';
+      }).join('') +
+      '</div></div>';
   }
 
   function spotMedia(spotId) {
@@ -172,6 +230,7 @@
             '<h5>' + esc(d.title) + '</h5>' +
             '<p class="eott-drama-intro">' + esc(d.intro) + '</p>' +
             renderDramaCards(d, lang) +
+            nearbyEateriesHtml(d.id, lang) +
             '</section>';
         }).join('') +
         '<div class="eott-callout"><strong>' + esc(ba.takeawayTitle) + '</strong>' + esc(ba.takeaway) + '</div>';
@@ -183,6 +242,7 @@
         '<p class="eott-lead">' + esc(it.lead) + '</p>' +
         '<h5>' + esc(it.routesTitle) + '</h5>' +
         renderItalyRouteCards(it.routes, lang) +
+        nearbyEateriesHtml('isatong', lang) +
         '<div class="eott-callout"><strong>' + esc(it.dmoTitle) + '</strong>' + esc(it.dmoDesc) + '</div>';
     }
 
@@ -208,7 +268,8 @@
         fi.spots.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
         '</ul>' +
         '<h5>' + esc(lbl.galleryTitle) + '</h5>' +
-        spotGalleryHtml(['finland-cafe-engel', 'finland-messenius', 'finland-bar-chaplin'], lang, true);
+        spotGalleryHtml(['finland-cafe-engel', 'finland-messenius', 'finland-bar-chaplin'], lang, true) +
+        nearbyEateriesHtml('snowstorm', lang);
     }
 
     if (tabKey === 'germany') {
@@ -218,6 +279,7 @@
         tableHtml(de.tableHeaders, de.rows) +
         '<h5>' + esc(lbl.galleryTitle) + '</h5>' +
         spotGalleryHtml(['germany-sanssouci', 'germany-frankfurt', 'germany-berlin-qot', 'germany-spree', 'germany-berlin-dom', 'czech-prague'], lang, true) +
+        nearbyEateriesHtml(['qot', 'sunshower'], lang) +
         '<h5>' + esc(de.impactTitle) + '</h5>' +
         '<ul class="eott-list">' +
         de.impacts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') +
@@ -358,6 +420,7 @@
       '<h3>' + esc(it.heading) + '</h3>' +
       '<p class="eott-lead">' + esc(it.lead) + '</p>' +
       renderItalyRouteCards(it.routes, lang) +
+      nearbyEateriesHtml('isatong', lang) +
       '<div class="eott-callout"><strong>' + esc(it.dmoTitle) + '</strong>' + esc(it.dmoDesc) + '</div>' +
       '<p style="margin:10px 0 0;font-size:0.78rem;color:#665e53;">' + esc(asOf) + '</p>' +
       '<div class="eott-btn-row">' +
@@ -415,6 +478,7 @@
         '<h4>' + esc(copy.title) + '</h4>' +
         '<p>' + esc(copy.body) + '</p>' +
         countryThumbStripHtml(countryId, lang) +
+        countryNearbyStripHtml(countryId, lang) +
         '<button type="button" class="eott-jump-btn" data-eott-open="' + esc(spec.tabKey) + '" data-eott-drama-open="' + esc(spec.dramaFilter || 'all') + '">' + esc(ui.openFullGuide) + '</button>';
       card.querySelector('[data-eott-open]').addEventListener('click', function () {
         openEuropeOttTourismGuide(spec.tabKey, spec.dramaFilter || 'all');
@@ -469,7 +533,7 @@
     var D = root.EUROPE_OTT_TOURISM_DATA;
     if (!D) return null;
     var q = String(query || '').toLowerCase();
-    var isOttQuery = /(에밀리.*파리|에스트라파드|불랑제리\s*모데른|테라\s*네라|발루아\s*광장|emily in paris|estrapade|boulangerie moderne|terra nera|place de valois|艾米丽在巴黎|エミリー、?パリ|이사통|이 사랑 통역|재폭설시분|카페\s*엥겔|cafe engel|메세니우스|messenius|바\s*채플린|bar chaplin|무가체대|쉬츠|오늘은 태양비|오늘은 여우비|태양비|정위|눈물의 여왕|오버바움|oberbaum|l'?osteria potsdam|amrit|hotel de dome|hotel de rome|meral imbiss|조금맥|양초월|셋제팅|set[- ]?jetting|can this love be translated|snowstorm of love|queen of tears|today'?s sunshower|zhao jinmai|yang chaoyue|이젤발트|보르고 스토멘나노|시비타 디 반뇨레쪼|페루자|몬탈치노|워홀.*중국|중국.*워홀|유럽.*넷플릭스|넷플릭스.*유럽|오프콤|ofcom|33\.3%|爱情怎么翻译|在暴雪时分|无可替代|今天是太阳雨|眼泪女王|赵今麦|杨超越|打工度假.*欧洲|欧洲.*打工度假|この恋、?通訳|涙の女王|今日はお天気雨|ワーホリ.*中国|中国.*ワーホリ)/i.test(q);
+    var isOttQuery = /(에밀리.*파리|에스트라파드|불랑제리\s*모데른|테라\s*네라|발루아\s*광장|bistrot l'?estrapade|merci j[eé]r[oô]me|le bel ordinaire|bistrot valois|papei|osteria a priori|grappolo blu|alma civita|drachenhaus|apfelwein wagner|burgermeister|markthalle neun|savotta|cafe regatta|caf[eé] regatta|levain|st\.? george bakery|house of small wonder|chipps|420 restaurant|onesip|pauseteria|emily in paris|estrapade|boulangerie moderne|terra nera|place de valois|艾米丽在巴黎|エミリー、?パリ|이사통|이 사랑 통역|재폭설시분|카페\s*엥겔|cafe engel|메세니우스|messenius|바\s*채플린|bar chaplin|무가체대|쉬츠|오늘은 태양비|오늘은 여우비|태양비|정위|눈물의 여왕|오버바움|oberbaum|l'?osteria potsdam|amrit|hotel de dome|hotel de rome|meral imbiss|조금맥|양초월|셋제팅|set[- ]?jetting|can this love be translated|snowstorm of love|queen of tears|today'?s sunshower|zhao jinmai|yang chaoyue|이젤발트|보르고 스토멘나노|시비타 디 반뇨레쪼|페루자|몬탈치노|워홀.*중국|중국.*워홀|유럽.*넷플릭스|넷플릭스.*유럽|오프콤|ofcom|33\.3%|爱情怎么翻译|在暴雪时分|无可替代|今天是太阳雨|眼泪女王|赵今麦|杨超越|打工度假.*欧洲|欧洲.*打工度假|この恋、?通訳|涙の女王|今日はお天気雨|ワーホリ.*中国|中国.*ワーホリ)/i.test(q);
     if (!isOttQuery) return null;
 
     var lang = getLang(langValue);

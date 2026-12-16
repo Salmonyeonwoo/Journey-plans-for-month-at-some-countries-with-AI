@@ -1,7 +1,7 @@
-// SlowTravel Mobile Offline Service Worker (v20261216_ott_v3)
+// SlowTravel Mobile Offline Service Worker (v20261216_ott_v4)
 // Guaranteed Offline & Airplane Mode Support for iOS Safari & Android Chrome.
 
-const CACHE_NAME = 'slowtravel-offline-v20261216_ott_v3';
+const CACHE_NAME = 'slowtravel-offline-v20261216_ott_v4';
 
 const PRECACHE_ASSETS = [
   './',
